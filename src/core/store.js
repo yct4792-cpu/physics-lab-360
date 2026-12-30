@@ -1,0 +1,15 @@
+/* Everything the learner saves stays on this device. Versioned, with migration, and works (without saving) when storage is blocked. */
+const KEY = 'physics-lab-360', VER = 2; const fresh = () => ({ v: VER, set: { lang: null, theme: 'auto', contrast: false, motion: null, renderer: 'auto', quality: 'auto', level: 'investigate', sound: false }, cards: {}, last: 1, snap: null, seen: false });
+export let ok = true, reason = ''; export let data = fresh();
+/** older saves: v1 kept notes and settings at the top level */
+export function migrate(o) { if (!o || typeof o !== 'object') return fresh(); const n = fresh(); if (!o.v || o.v < 2) { if (o.lang) n.set.lang = o.lang; if (o.theme) n.set.theme = o.theme; for (const c of Object.values(o.notes || o.cards || {})) if (c && c.id) n.cards[c.id] = clean(c); if (o.last) n.last = +o.last || 1; return n; } n.set = { ...n.set, ...(o.set || {}) }; for (const c of Object.values(o.cards || {})) { const q = clean(c); if (q) n.cards[q.id] = q; } n.last = +o.last >= 1 && +o.last <= 100 ? Math.round(+o.last) : 1; n.snap = o.snap && typeof o.snap === 'object' ? o.snap : null; n.seen = !!o.seen; return n; }
+const nums = i => Object.fromEntries(Object.entries(i || {}).filter(([k, v]) => /^\w{1,4}$/.test(k) && Number.isFinite(+v)).map(([k, v]) => [k, +v]));
+function clean(c) { const id = Math.round(+c.id); if (!(id >= 1 && id <= 100)) return null; const pick = v => Number.isInteger(v) && v >= 0 && v < 4 ? v : null; return { id, pred: pick(c.pred), fix: pick(c.fix), recs: (Array.isArray(c.recs) ? c.recs : []).slice(-12).map(r => ({ i: nums(r.i), r: +r.r })).filter(r => Number.isFinite(r.r)), cmp: !!c.cmp, ch: c.ch && Number.isFinite(+c.ch.r) ? { i: nums(c.ch.i), r: +c.ch.r, ok: !!c.ch.ok } : null, note: String(c.note || '').slice(0, 600), when: Number.isFinite(+c.when) ? +c.when : Date.now() }; }
+export function load() { try { const s = localStorage.getItem(KEY); data = s ? migrate(JSON.parse(s)) : fresh(); localStorage.setItem(KEY + '-t', '1'); localStorage.removeItem(KEY + '-t'); ok = true; } catch (e) { ok = false; reason = e.name; data = data || fresh(); } return data; }
+export function save() { try { localStorage.setItem(KEY, JSON.stringify(data)); ok = true; } catch (e) { ok = false; reason = e.name; } return ok; }
+export const card = id => data.cards[id] || (data.cards[id] = { id, pred: null, fix: null, recs: [], cmp: false, ch: null, note: '', when: Date.now() });
+export const done = id => { const c = data.cards[id]; return !!(c && c.cmp && c.ch?.ok); };
+export const doneIn = w => { let n = 0; for (let i = w * 10 - 9; i <= w * 10; i++) if (done(i)) n++; return n; };
+export const exportText = () => JSON.stringify({ app: KEY, ...data }, null, 1);
+export function importText(s) { const o = JSON.parse(s); if (o.app !== KEY && !o.v && !o.cards) throw new Error('not a Physics Lab 360 file'); const n = migrate(o); data = n; save(); /* count only cards with something on them */ return Object.values(n.cards).filter(c => c.pred != null || c.recs.length || c.ch || c.note).length; }
+export function wipe() { const set = data.set; data = fresh(); data.set = set; data.seen = true; save(); }

@@ -1,0 +1,21 @@
+{
+ "name": "physics-lab-360",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "python3 -I tools/build.py",
+  "reference": "node tests/reference/reference.cjs",
+  "test:numeric": "node tests/numeric.mjs",
+  "test:ui": "node tests/ui.mjs",
+  "site": "cp -R dist/. ."
+ },
+ "dependencies": {
+  "three": "0.169.0"
+ },
+ "devDependencies": {
+  "esbuild": "0.24.0",
+  "@sparticuz/chromium": "158.0.1",
+  "puppeteer-core": "26.3.0"
+ }
+}

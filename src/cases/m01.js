@@ -1,0 +1,68 @@
+/* 01 Motion gallery: production models. Readings come from simulated trajectories and detected events. */
+import { G, RAD, TAU, root, firstRoot, integ, rk4, crossing, memo, clamp } from '../core/phys.js';
+import { P, S, V, I, O } from './def.js';
+const R = .1; /* sphere radius, m */
+const drop = memo((h, m, rho) => { /* fall of one sphere from clearance h; quadratic drag, Cd 0.47 */
+  if (!rho) { const T = root(t => h - G * t * t / 2, 0, 60); return { T, at: t => { t = Math.min(t, T); return [h - G * t * t / 2, -G * t]; } }; }
+  const c = .5 * rho * .47 * Math.PI * R * R / m, tr = rk4((t, y) => [y[1], -G + c * y[1] * Math.abs(y[1]) * -1], [h, 0], 30, .001, (t, y) => y[0] < 0), T = crossing(tr, y => y[0]).t;
+  return { T, at: t => { const y = tr.at(Math.min(t, T)); return [Math.max(0, y[0]), y[1]]; } };
+}, 12);
+const FOAM = .05;
+export default [
+  { id: 1, p: [P('m', ['Brass ball mass', '黄铜球质量'], 'kg', .5, 20, .1, 1, { ab: [1, 5] }), P('rho', ['Air density', '空气密度'], 'kg/m³', 0, 1.3, .05, 0), P('h', ['Drop clearance', '下落净高'], 'm', 1, 4.905, .005, 4.905)],
+    out: O(['Brass ball fall time', '黄铜球下落时间'], 's', 3), dur: i => Math.max(drop(i.h, i.m, i.rho).T, drop(i.h, FOAM, i.rho).T), ev: i => drop(i.h, i.m, i.rho).T, rate: .5,
+    at: (t, i) => { const b = drop(i.h, i.m, i.rho), f = drop(i.h, FOAM, i.rho), yb = b.at(t), yf = f.at(t); return { b: yb[0], f: yf[0], vb: yb[1], vf: yf[1], tb: Math.min(t, b.T), tf: Math.min(t, f.T), lb: t >= b.T - 1e-9, lf: t >= f.T - 1e-9 }; },
+    read: i => drop(i.h, i.m, i.rho).T,
+    ins: [I(['Fallen, brass', '黄铜球已下落'], 'm', 3, (s, i) => i.h - s.b), I(['Fallen, foam', '泡沫球已下落'], 'm', 3, (s, i) => i.h - s.f), I(['Clock', '计时'], 's', 3, s => s.tb)],
+    tr: { x: ['time', '时间', 's'], y: ['height', '高度', 'm'], f: (t, i) => drop(i.h, i.m, i.rho).at(t)[0], g: (t, i) => drop(i.h, FOAM, i.rho).at(t)[0], gn: ['foam ball', '泡沫球'] } },
+  { id: 2, p: [P('g', ['Gravity', '重力加速度'], 'm/s²', 1, 25, .01, 9.81, { ab: [9.81, 1.62] }), P('v', ['Take-off speed', '起跳速度'], 'm/s', 1, 4, .1, 3)],
+    out: O(['Highest rise', '最大上升高度'], 'm', 3), dur: i => root(t => i.v - i.g * t / 2, 1e-6, 100), ev: i => root(t => i.v - i.g * t, 0, 100),
+    rate: i => Math.max(.3, Math.min(1, .1 + 2 * i.v / i.g / 2.6)),
+    at: (t, i) => { const T = root(q => i.v - i.g * q, 0, 100); const y = q => i.v * q - i.g * q * q / 2; return { y: Math.max(0, y(t)), v: i.v - i.g * t, top: y(Math.min(t, T)), up: t < T }; },
+    read: i => { const T = root(q => i.v - i.g * q, 0, 100); return integ(q => i.v - i.g * q, 0, T, 40); },
+    ins: [I(['Height now', '当前高度'], 'm', 3, s => s.y), I(['Highest so far', '目前最高'], 'm', 3, s => s.top), I(['Speed, up is +', '速度(向上为正)'], 'm/s', 2, s => s.v)],
+    tr: { x: ['time', '时间', 's'], y: ['height', '高度', 'm'], f: (t, i) => Math.max(0, i.v * t - i.g * t * t / 2) } },
+  { id: 3, p: [P('v', ['Rover speed', '小车速度'], 'm/s', .5, 10, .1, 2, { ab: [2, 6] }), P('L', ['Gate spacing', '光电门间距'], 'm', 4, 12, .5, 12)],
+    out: O(['Time between gates', '两门之间的时间'], 's', 3), dur: i => (i.L + 3) / i.v, ev: i => root(t => -1.5 + i.v * t - i.L, 0, 200), rate: i => i.v < 1.5 ? 2 : 1,
+    at: (t, i) => { const x = -1.5 + i.v * t, a = root(q => -1.5 + i.v * q, 0, 200), b = root(q => -1.5 + i.v * q - i.L, 0, 200); return { x, c1: t >= a, c2: t >= b, ck: clamp(t, a, b) - a }; },
+    read: i => root(q => -1.5 + i.v * q - i.L, 0, 200) - root(q => -1.5 + i.v * q, 0, 200),
+    ins: [I(['Gate clock', '光电门计时'], 's', 3, s => s.ck), I(['Distance past gate 1', '过一号门的距离'], 'm', 2, (s, i) => clamp(s.x, 0, i.L)), I(['Speed', '速度'], 'm/s', 1, (s, i) => i.v)],
+    tr: { x: ['time', '时间', 's'], y: ['position', '位置', 'm'], f: (t, i) => -1.5 + i.v * t } },
+  { id: 4, p: [P('a', ['Acceleration', '加速度'], 'm/s²', .2, 3, .1, 1, { ab: [1, 3] }), P('T', ['Run time', '运行时间'], 's', 1, 4, .5, 4)],
+    out: O(['Distance travelled', '行驶距离'], 'm', 2), dur: i => i.T, at: (t, i) => { const x = q => integ(u => i.a * u, 0, q, 20); return { x: x(t), v: i.a * t, marks: Array.from({ length: Math.floor(t + 1e-9) + 1 }, (_, n) => x(n)) }; },
+    read: i => integ(u => i.a * u, 0, i.T, 40),
+    ins: [I(['Distance', '距离'], 'm', 2, s => s.x), I(['Speed', '速度'], 'm/s', 1, s => s.v), I(['Clock', '计时'], 's', 2, (s, i) => s.v / i.a)],
+    tr: { x: ['time', '时间', 's'], y: ['distance', '距离', 'm'], f: (t, i) => i.a * t * t / 2 } },
+  { id: 5, p: [P('v', ['Starting speed', '初速度'], 'm/s', 1, 8, .1, 4, { ab: [4, 8] }), P('b', ['Braking', '刹车减速度'], 'm/s²', 2, 6, .1, 2), P('r', ['Reaction delay', '反应时间'], 's', 0, 1.5, .1, 0)],
+    out: O(['Stopping distance', '停车距离'], 'm', 2), dur: i => i.r + root(t => i.v - i.b * t, 0, 100),
+    at: (t, i) => { const q = Math.max(0, t - i.r), v = Math.max(0, i.v - i.b * q), x = i.v * Math.min(t, i.r) + integ(u => i.v - i.b * u, 0, q, 20); return { x, v, xr: i.v * Math.min(t, i.r), br: t > i.r }; },
+    read: i => i.v * i.r + integ(u => i.v - i.b * u, 0, root(t => i.v - i.b * t, 0, 100), 40),
+    ins: [I(['Distance since signal', '收到信号后的距离'], 'm', 2, s => s.x), I(['Speed', '速度'], 'm/s', 2, s => s.v), I(['Reaction part', '反应路程'], 'm', 2, s => s.xr)],
+    tr: { x: ['time', '时间', 's'], y: ['speed', '速度', 'm/s'], f: (t, i) => Math.max(0, i.v - i.b * Math.max(0, t - i.r)) } },
+  { id: 6, p: [P('c', ['Current', '水流速度'], 'm/s', 0, 3, .1, .5, { ab: [.5, 2] }), P('b', ['Boat speed in water', '船相对水的速度'], 'm/s', 1, 4, .1, 2), V('fr', ['Watch from', '观察位置'], [['Dock', '码头'], ['Drifting ferry deck', '随水漂流的甲板']])],
+    out: O(['Downstream drift', '向下游漂移'], 'm', 2), dur: i => root(t => i.b * t - 20, 0, 100), rate: 2,
+    at: (t, i) => ({ x: i.c * t, y: i.b * t, w: i.c * t, sp: Math.hypot(i.c, i.b) }), read: i => { const T = root(t => i.b * t - 20, 0, 100); return integ(() => i.c, 0, T, 10); },
+    ins: [I(['Drift', '漂移'], 'm', 2, s => s.x), I(['Across', '横向距离'], 'm', 1, s => s.y), I(['Speed seen from dock', '码头所见速度'], 'm/s', 2, s => s.sp)],
+    tr: { x: ['time', '时间', 's'], y: ['drift', '漂移', 'm'], f: (t, i) => i.c * t } },
+  { id: 7, p: [P('v', ['Roll speed', '滚出速度'], 'm/s', .5, 5, .1, 1, { ab: [1, 4] }), P('h', ['Ledge height', '桌沿高度'], 'm', .5, 1.22625, .00125, 1.22625)],
+    out: O(['Landing reach', '落点水平距离'], 'm', 3), dur: i => .4 + root(t => i.h - G * t * t / 2, 0, 10), ev: i => .4 + root(t => i.h - G * t * t / 2, 0, 10), rate: .25,
+    at: (t, i) => { const q = Math.max(0, t - .4); return { x: i.v * (t - .4), y: Math.max(0, i.h - G * q * q / 2), vy: G * q, q, air: t > .4 }; }, read: i => i.v * root(t => i.h - G * t * t / 2, 0, 10),
+    ins: [I(['Reach', '水平距离'], 'm', 3, s => Math.max(0, s.x)), I(['Height', '高度'], 'm', 3, s => s.y), I(['Time in the air', '空中时间'], 's', 3, s => s.q)],
+    tr: { x: ['time', '时间', 's'], y: ['height', '高度', 'm'], f: (t, i) => { const q = Math.max(0, t - .4); return Math.max(0, i.h - G * q * q / 2); } } },
+  { id: 8, p: [P('a', ['Throw angle', '投射角'], '°', 5, 85, 1, 15, { ab: [15, 45] }), P('v', ['Throw speed', '投射速度'], 'm/s', 4, 10, .1, 10)],
+    out: O(['Distance back at throw height', '回到出手高度时的距离'], 'm', 3), dur: i => root(t => i.v * Math.sin(i.a * RAD) - G * t / 2, 1e-9, 10), rate: .5,
+    at: (t, i) => ({ x: i.v * Math.cos(i.a * RAD) * t, y: i.v * Math.sin(i.a * RAD) * t - G * t * t / 2, vx: i.v * Math.cos(i.a * RAD), vy: i.v * Math.sin(i.a * RAD) - G * t }),
+    read: i => i.v * Math.cos(i.a * RAD) * root(t => i.v * Math.sin(i.a * RAD) - G * t / 2, 1e-9, 10),
+    ins: [I(['Distance', '水平距离'], 'm', 2, s => s.x), I(['Above release', '高于出手点'], 'm', 2, s => s.y), I(['Vertical speed', '竖直速度'], 'm/s', 2, s => s.vy)],
+    tr: { x: ['distance', '水平距离', 'm'], y: ['height', '高度', 'm'], X: (t, i) => i.v * Math.cos(i.a * RAD) * t, f: (t, i) => i.v * Math.sin(i.a * RAD) * t - G * t * t / 2 } },
+  { id: 9, p: [P('v', ['Chaser speed', '追赶车速度'], 'm/s', 6, 20, .1, 8, { ab: [8, 11] }), P('d', ['Head start', '领先距离'], 'm', 10, 30, 1, 30), P('u', ['Train speed', '列车速度'], 'm/s', 2, 5.5, .1, 5)],
+    out: O(['Catch-up time', '追上所需时间'], 's', 2), valid: i => i.v > i.u ? null : ['The chaser must be faster than the train.', '追赶车必须比列车快。'], dur: i => root(t => i.v * t - i.d - i.u * t, 0, 1e4), rate: i => Math.max(1, i.d / (i.v - i.u) / 6),
+    at: (t, i) => ({ a: i.v * t, b: i.d + i.u * t, gap: i.d + i.u * t - i.v * t }), read: i => root(t => i.v * t - i.d - i.u * t, 0, 1e4),
+    ins: [I(['Gap', '间距'], 'm', 2, s => Math.max(0, s.gap)), I(['Clock', '计时'], 's', 2, (s, i) => s.a / i.v), I(['Closing speed', '接近速度'], 'm/s', 1, (s, i) => i.v - i.u)],
+    tr: { x: ['time', '时间', 's'], y: ['position', '位置', 'm'], f: (t, i) => i.v * t, g: (t, i) => i.d + i.u * t, gn: ['leading train', '前车'] } },
+  { id: 10, p: [P('r', ['Distance from centre', '离圆心距离'], 'm', .5, 3.5, .1, 1, { ab: [1, 3] }), P('w', ['Turning rate', '转动角速度'], 'rad/s', .5, 3, .1, 2)],
+    out: O(['Rim speed of the unicorn', '独角兽的线速度'], 'm/s', 2), dur: i => TAU / i.w,
+    at: (t, i) => ({ th: i.w * t, r: i.r, arc: i.r * i.w * t }), read: i => { const n = 4000, T = TAU / i.w, dt = T / n; let s = 0; for (let k = 0; k < n; k++) { const a = i.w * k * dt, b = a + i.w * dt; s += Math.hypot(i.r * (Math.cos(b) - Math.cos(a)), i.r * (Math.sin(b) - Math.sin(a))); } return s / T; },
+    ins: [I(['Path covered', '走过的弧长'], 'm', 2, s => s.arc), I(['Turned', '转过角度'], '°', 0, s => s.th / RAD), I(['One turn takes', '转一圈需'], 's', 2, (s, i) => TAU / i.w)],
+    tr: { x: ['time', '时间', 's'], y: ['path covered', '弧长', 'm'], f: (t, i) => i.r * i.w * t } },
+];

@@ -1,0 +1,38 @@
+PHYSICS LAB 360: RECOVERY HANDOFF
+Version 1.0.0, 30 December 2026
+
+What this is
+  A finished static web app with 100 physics experiments. The app itself is the folder dist/.
+
+If you only want to run it
+  cd dist
+  python3 -m http.server 8000
+  then open http://localhost:8000
+
+If you want to rebuild it
+  npm install --ignore-scripts
+  npm run build            (Python 3 with Pillow)
+
+Check it
+  npm run reference
+  npm run test:numeric
+  node tools/sols.mjs
+  node tests/ui.mjs canvas 1-100
+  node tests/ui.mjs webgl 1-25      (repeat for 26-50, 51-75, 76-100)
+  node tests/app.mjs
+
+Where to read on
+  README.md                   start, GitHub Pages steps
+  MASTER_PROMPT.md            text to hand to the next developer
+  docs/TECHNICAL_BRIEF.md     how it is put together
+  docs/QA_REPORT.md           what was tested and what was not
+  docs/CASE_LEDGER.md         all 100 cases with results
+  docs/SOURCE_REGISTER.md     every page used
+  ASSET_MANIFEST.json         every picture with size and checksum
+
+Not done yet
+  No test on a real phone or in Safari, and no review by a teacher or physicist.
+
+Next steps
+  1. Try the app on a real phone.
+  2. Ask a physics teacher to read the lessons.

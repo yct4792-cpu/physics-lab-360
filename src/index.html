@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Physics Lab 360</title>
+<meta name="claude:search" content="Physics Lab 360, 物理实验室 360: a hands-on 3D physics lab with 100 interactive experiments in English and Simplified Chinese. Predict, run, measure, compare, explain and solve a challenge for motion, forces, energy, collisions, water, waves, light, circuits, magnets and heat. Phone-first, with a notebook, badges and a walk-through gallery. Also: science simulator, STEM learning app.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="100 interactive 3D physics experiments in English and Chinese.">
+<!--HEAD-->
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app"><main id="page"></main><nav id="nav"><button>Lab 实验室</button><button>Explore 探索</button><button>Notebook 笔记</button><button>Progress 进度</button><button>Settings 设置</button></nav></div>
+<div id="boot" role="status"><p>Setting up the lab… 正在布置实验室…</p><noscript>This lab needs JavaScript. 需要启用 JavaScript。</noscript></div>
+<script>window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'){var b=document.getElementById('boot');if(b)b.innerHTML='<p>Part of the lab did not load. 部分文件未能加载。</p><button onclick="location.reload()">Retry 重试</button>'}},true)</script>
+<script src="app.js" defer></script>
+<!--SW-->
+</body>
+</html>

@@ -1,0 +1,152 @@
+{
+ "when": "2026-12-30T13:45:03.406Z",
+ "where": "headless Chromium with software graphics, emulated screens",
+ "pass": 24,
+ "total": 24,
+ "rows": [
+  {
+   "name": "screen 390×844",
+   "ok": true,
+   "note": "experiment area 54% of height, picture 390×357",
+   "s": 8
+  },
+  {
+   "name": "screen 430×932",
+   "ok": true,
+   "note": "experiment area 55% of height, picture 430×409",
+   "s": 8.4
+  },
+  {
+   "name": "screen 768×1024",
+   "ok": true,
+   "note": "experiment area 55% of height, picture 768×463",
+   "s": 12.7
+  },
+  {
+   "name": "screen 1440×900",
+   "ok": true,
+   "note": "experiment area 100% of height, picture 928×799",
+   "s": 12.2
+  },
+  {
+   "name": "screen 844×390",
+   "ok": true,
+   "note": "experiment area 83% of height, picture 524×221",
+   "s": 9.2
+  },
+  {
+   "name": "other pages at 390×844",
+   "ok": true,
+   "note": "",
+   "s": 8.9
+  },
+  {
+   "name": "touch: drag a handle, turn and pinch",
+   "ok": true,
+   "note": "x 0.04 → 0.127",
+   "s": 8.6
+  },
+  {
+   "name": "keyboard only",
+   "ok": true,
+   "note": "",
+   "s": 10.5
+  },
+  {
+   "name": "change language, theme and size while it runs",
+   "ok": true,
+   "note": "",
+   "s": 4.5
+  },
+  {
+   "name": "come back after closing",
+   "ok": true,
+   "note": "",
+   "s": 3.4
+  },
+  {
+   "name": "reduced motion",
+   "ok": true,
+   "note": "",
+   "s": 5.4
+  },
+  {
+   "name": "blocked storage",
+   "ok": true,
+   "note": "",
+   "s": 7.7
+  },
+  {
+   "name": "missing pictures",
+   "ok": true,
+   "note": "",
+   "s": 6.3
+  },
+  {
+   "name": "search and direct links",
+   "ok": true,
+   "note": "",
+   "s": 6.7
+  },
+  {
+   "name": "odd input",
+   "ok": true,
+   "note": "",
+   "s": 8
+  },
+  {
+   "name": "export, import, old saves, reset",
+   "ok": true,
+   "note": "",
+   "s": 4
+  },
+  {
+   "name": "badge after ten",
+   "ok": true,
+   "note": "",
+   "s": 7.2
+  },
+  {
+   "name": "creator view 9:16",
+   "ok": true,
+   "note": "",
+   "s": 11.8
+  },
+  {
+   "name": "no WebGL",
+   "ok": true,
+   "note": "",
+   "s": 1.5
+  },
+  {
+   "name": "graphics lost during a run",
+   "ok": true,
+   "note": "",
+   "s": 5
+  },
+  {
+   "name": "walk, collide, travel, ride, open",
+   "ok": true,
+   "note": "",
+   "s": 17.4
+  },
+  {
+   "name": "long switching",
+   "ok": true,
+   "note": "after 65 openings: geometries 30→30, textures 6→7, JS heap 19 MB, 8 shader programs",
+   "s": 101.3
+  },
+  {
+   "name": "offline after the first visit",
+   "ok": true,
+   "note": "",
+   "s": 6.6
+  },
+  {
+   "name": "names and order for screen readers",
+   "ok": true,
+   "note": "",
+   "s": 0.7
+  }
+ ]
+}

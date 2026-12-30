@@ -1,0 +1,4 @@
+import titles from './titles.js'; import c1 from './c01.js'; import c2 from './c02.js'; import c3 from './c03.js'; import c4 from './c04.js'; import c5 from './c05.js'; import c6 from './c06.js'; import c7 from './c07.js'; import c8 from './c08.js'; import c9 from './c09.js'; import c10 from './c10.js'; 
+import sols from './sols.js';
+export const TITLES = titles; export const TEXT = { ...c1, ...c2, ...c3, ...c4, ...c5, ...c6, ...c7, ...c8, ...c9, ...c10 }; for (const k in TEXT) TEXT[k].ch.sol = sols[k];
+export const WORLDS = [null, ['Motion gallery', '运动长廊'], ['Force workshop', '力学工坊'], ['Energy park', '能量乐园'], ['Collision and rotation', '碰撞与旋转'], ['Water hall', '水世界'], ['Wave theatre', '波动剧场'], ['Light observatory', '光学馆'], ['Circuit atelier', '电路工坊'], ['Magnet and motor hall', '电磁动力馆'], ['Thermal dome', '热力穹顶']];
