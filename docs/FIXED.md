@@ -33,3 +33,5 @@ Every line has a test that fails if the fault comes back. "app" = `tests/app.mjs
 | In the 2D drawing the printed face of a gauge covered its own needle (17 experiments, and the clock of 098) | Needles are in front | app "every gauge" |
 | In the 2D drawing a printed sheet seen at a slant was bent, so the rings of 081 looked wavy, and a hairline crossed white faces | Drawn in small tiles, no hairline | pictures |
 | 061 to 063 were three times heavier than the others in 2D | The dial face is kept instead of being redrawn for every picture | `tests/perf.mjs cost 1-100 2d` |
+| 2.0.1: on an open Record button the English word was almost invisible, and nine other small texts were a little too pale | All words reach 4.5 to 1 against their background in both languages and themes | app "easy to read" |
+| 2.0.1: an unfinished run from version 1 brought its old speed factor along and opened Twin Drop at 1× instead of 0.5× | The old factor is dropped | engine "migration" |

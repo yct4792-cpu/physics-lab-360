@@ -42,7 +42,8 @@ export function migrate(o) {
     if (q) n.cards[q.id] = q;
   }
   n.last = +o.last >= 1 && +o.last <= 100 ? Math.round(+o.last) : 1;
-  n.snap = o.snap && typeof o.snap === 'object' ? o.snap : null;
+  n.snap = o.snap && typeof o.snap === 'object' ? { ...o.snap } : null;
+  if (n.snap && from < 3) delete n.snap.speed; /* version 1 kept a factor there, not a speed */
   n.fav = ids(o.fav);
   n.recent = ids(o.recent).slice(0, 12);
   if (!n.recent.length)

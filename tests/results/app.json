@@ -1,50 +1,50 @@
 {
- "when": "2026-12-31T02:40:47.216Z",
+ "when": "2026-12-31T05:40:47.510Z",
  "where": "headless Chromium with software graphics, emulated screens",
- "pass": 41,
- "total": 41,
+ "pass": 45,
+ "total": 45,
  "rows": [
   {
    "name": "screens 320×568, 375×667",
    "ok": true,
    "note": "320×568: experiment 100×47%, 375×667: experiment 100×50%",
-   "s": 6.5
+   "s": 9.3
   },
   {
    "name": "screens 390×844, 393×852",
    "ok": true,
    "note": "390×844: experiment 100×51%, 393×852: experiment 100×52%",
-   "s": 5.8
+   "s": 10.2
   },
   {
    "name": "screens 430×932, 768×1024",
    "ok": true,
    "note": "430×932: experiment 100×53%, 768×1024: experiment 100×54%",
-   "s": 11.8
+   "s": 11.9
   },
   {
    "name": "screens 568×320, 667×375",
    "ok": true,
    "note": "568×320: experiment 47×77%, 667×375: experiment 55×80%",
-   "s": 9.1
+   "s": 8.5
   },
   {
    "name": "screens 844×390, 852×393",
    "ok": true,
    "note": "844×390: experiment 59×81%, 852×393: experiment 60×81%",
-   "s": 9.4
+   "s": 9.8
   },
   {
    "name": "screens 932×430, 1024×768",
    "ok": true,
    "note": "932×430: experiment 60×83%, 1024×768: experiment 56×90%",
-   "s": 14.8
+   "s": 15
   },
   {
    "name": "screens 1366×768, 1920×1080",
    "ok": true,
    "note": "1366×768: experiment 61×90%, 1920×1080: experiment 72×93%",
-   "s": 20.6
+   "s": 16.9
   },
   {
    "name": "fingers: a handle moves the value and not the view; the view turns and no value moves; two fingers zoom and slide",
@@ -181,8 +181,8 @@
   {
    "name": "upgrade from version 1 on the same address: work kept, new version shown, old offline copy replaced",
    "ok": true,
-   "note": "version 1 to 2.0.0",
-   "s": 1.6
+   "note": "version 1 to 2.0.1",
+   "s": 4.6
   },
   {
    "name": "offline: opened galleries work, others explain and offer a retry; keeping all ten works",
@@ -213,6 +213,30 @@
    "ok": true,
    "note": "24 gauges looked at",
    "s": 3.7
+  },
+  {
+   "name": "words are easy to read: both, light",
+   "ok": true,
+   "note": "",
+   "s": 4.9
+  },
+  {
+   "name": "words are easy to read: en, dark",
+   "ok": true,
+   "note": "",
+   "s": 9.1
+  },
+  {
+   "name": "words are easy to read: zh, light",
+   "ok": true,
+   "note": "",
+   "s": 6.3
+  },
+  {
+   "name": "words are easy to read: both, dark",
+   "ok": true,
+   "note": "",
+   "s": 4.9
   },
   {
    "name": "time machine: stops at key moments, ghost, saved moment comes back",

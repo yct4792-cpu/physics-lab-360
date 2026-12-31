@@ -1,6 +1,6 @@
 # Performance
 
-Physics Lab 360 2.0.0, 2026-12-31. Written by `node tools/docs.mjs` from measurements by `tests/perf.mjs`.
+Physics Lab 360 2.0.1, 2026-12-31. Written by `node tools/docs.mjs` from measurements by `tests/perf.mjs`.
 
 ## Read this first
 

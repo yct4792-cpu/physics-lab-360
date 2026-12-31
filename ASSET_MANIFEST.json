@@ -1,6 +1,6 @@
 {
  "project": "Physics Lab 360",
- "version": "2.0.0",
+ "version": "2.0.1",
  "written": "2026-12-31",
  "note": "No third-party images, 3D models, textures, fonts, icons or sounds are used. Every apparatus and room is built from geometry in code, surfaces are drawn by code when the app starts, sound is synthesised while it runs, icons are paths written for this project.",
  "thirdParty": [

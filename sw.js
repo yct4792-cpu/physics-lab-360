@@ -1,9 +1,9 @@
 /* Offline copy. The page itself is asked from the network first, so an update shows at once.
    Everything with a version in its address (?v=) never changes and is served from the device. Pictures are served from the device and renewed quietly.
    The shell is stored at the first visit, a gallery when it is first opened, all ten from Settings. */
-const V = 'pl360-d2f51aeb',
+const V = 'pl360-cdc013d8',
   PICS = '2', /* change when the pictures change, so that old ones are not carried over */
-  SHELL = ["./", "index.html", "app.css?v=8b16ab88", "app.js?v=8b16ab88", "manifest.webmanifest", "icon-192.png"];
+  SHELL = ["./", "index.html", "app.css?v=16e5c523", "app.js?v=16e5c523", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener('install', (e) =>
   e.waitUntil(
     caches

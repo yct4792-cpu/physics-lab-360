@@ -343,6 +343,7 @@ test('the earliest format still opens', () => {
   must(d.set.lang === 'zh' && d.cards[3].note === 'v1' && d.last === 7, JSON.stringify(d));
 });
 test('each old picture setting maps to one new setting', () => {
+  must(S.migrate({ v: 2, snap: { id: 1, i: { m: 1 }, t: 1, speed: 1 } }).snap.speed === undefined && S.migrate({ v: 3, snap: { id: 1, speed: 0.5 } }).snap.speed === 0.5, 'the old speed factor must not become a playback speed');
   for (const [q, r, p] of [['high', 'auto', 'high'], ['mid', 'auto', 'balanced'], ['low', 'auto', 'battery'], ['auto', 'auto', 'auto'], ['high', 'canvas', '2d']]) must(S.migrate({ v: 2, set: { quality: q, renderer: r }, cards: {} }).set.preset === p, `${q}/${r}`);
 });
 test('damaged data is set aside, not deleted, and the app starts', () => {

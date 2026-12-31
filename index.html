@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Physics 360">
-<link rel="stylesheet" href="app.css?v=8b16ab88">
+<link rel="stylesheet" href="app.css?v=16e5c523">
 </head>
 <body>
 <div id="app"><main id="page"></main><nav id="nav"></nav></div>
@@ -24,7 +24,7 @@
 function bad(){clearInterval(t);var d=document.getElementById('boot');if(d)d.innerHTML='<div><p>Part of the lab did not load. 部分文件未能加载。</p><p><button class="go" onclick="location.reload()">Try again 重试</button></p></div>'}
 window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'&&/app\.js/.test(e.target.src))bad()},true);
 setTimeout(function(){var m=document.getElementById('bootmsg');if(m)m.innerHTML='Slow connection. Still loading. 网络较慢，仍在加载。'},9000)})()</script>
-<script src="app.js?v=8b16ab88" defer></script>
+<script src="app.js?v=16e5c523" defer></script>
 <script>if('serviceWorker'in navigator&&/^http/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 </body>
 </html>

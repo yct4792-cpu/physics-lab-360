@@ -1,5 +1,5 @@
 PHYSICS LAB 360: RECOVERY HANDOFF
-Version 2.0.0, 31 December 2026
+Version 2.0.1, 31 December 2026
 
 What this is
   A finished static web app with 100 physics experiments. The app itself is the folder dist/.

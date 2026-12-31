@@ -883,6 +883,44 @@ test('2D drawing: every gauge shows its needle and its whole face', async () => 
   await p.end();
   return n + ' gauges looked at';
 });
+/* contrast of every visible word against what is behind it: 4.5 to 1, large words 3 to 1. Words over pictures and disabled buttons are left out. */
+const faint = ()=>{const P=c=>{const m=c.match(/[\d.]+/g).map(Number);if(/color\(srgb/.test(c))return[m[0]*255,m[1]*255,m[2]*255,m[3]??1];return[m[0],m[1],m[2],m[3]??1]},L=c=>{const f=c.slice(0,3).map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]};
+const out=new Set();const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){const t=n.data.trim(),e=n.parentElement;if(!t||!e||/SCRIPT|STYLE|NOSCRIPT/.test(e.tagName)||!e.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}))continue;const r=e.getBoundingClientRect();if(r.width<2||r.height<2)continue;
+let q=e,bg=null,op=1,skip=0;while(q){const c=getComputedStyle(q);op*=+c.opacity;if(!bg){if(c.backgroundImage!=='none'){skip=1;break}const k=P(c.backgroundColor);if(k[3]>.95)bg=k;else if(k[3]>.02){if(k[3]<.6){skip=1;break}bg=k}}q=q.parentElement}
+if(skip||!bg||e.closest('.hero,button:disabled,[aria-disabled=true]'))continue;const f=P(getComputedStyle(e).color),a=f[3]*op,m=f.slice(0,3).map((v,i)=>v*a+bg[i]*(1-a)),x=L(m),y=L(bg),k=(Math.max(x,y)+.05)/(Math.min(x,y)+.05),cs=getComputedStyle(e),big=parseFloat(cs.fontSize)>=24||(parseFloat(cs.fontSize)>=18.6&&+cs.fontWeight>=700);
+if(k<(big?3:4.5))out.add(`${k.toFixed(2)} "${t.slice(0,28)}" ${e.className||e.tagName} in ${e.closest('[class]')?.className}`)}return[...out]};
+for (const [lang, theme] of [['both', 'light'], ['en', 'dark'], ['zh', 'light'], ['both', 'dark']])
+  test(`words are easy to read: ${lang}, ${theme}`, async () => {
+    const card = { id: 51, pred: 1, fix: 0, recs: [{ i: { L: 0.25, a: 3 }, r: 1.0033 }, { i: { L: 1, a: 3 }, r: 2.0061 }], cmp: true, note: 'x', when: 1767100000000 },
+      p = await page({ hash: '#51', set: { lang, theme }, save: { cards: { 51: card } } }),
+      bad = [],
+      look = async (n) => {
+        await nap(330);
+        for (const q of await p.evaluate(faint)) bad.push(n + ': ' + q);
+      };
+    for (let k = 0; k < 5; k++) {
+      await p.evaluate((k) => PL360.lab.go(k), k);
+      if (k === 1) {
+        await p.evaluate(() => PL360.lab.clk.play());
+        await nap(300);
+        /* the run is over: Record can be pressed */
+        await p.evaluate(() => {
+          PL360.lab.clk.seek(PL360.lab.clk.T);
+          PL360.lab.redrawTransport(1);
+        });
+        must(await p.evaluate(() => !document.querySelector('[data-a="rec"]').disabled), 'Record is not ready');
+      }
+      await look('step ' + (k + 1));
+    }
+    for (const g of ['home', 'explore', 'notebook', 'progress', 'settings']) {
+      await p.evaluate((g) => PL360.go(g), g);
+      await p.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+      await look(g);
+    }
+    must(!bad.length, [...new Set(bad)].slice(0, 8).join('; '));
+    clean(p);
+    await p.end();
+  });
 /* ---- the extra rooms ---- */
 test('time machine: stops at key moments, ghost, saved moment comes back', async () => {
   const p = await page({ hash: '#33' });

@@ -1,6 +1,6 @@
 # Scientific validation
 
-Physics Lab 360 2.0.0, 2026-12-31. Written by `node tools/docs.mjs`.
+Physics Lab 360 2.0.1, 2026-12-31. Written by `node tools/docs.mjs`.
 
 ## How a number is checked
 

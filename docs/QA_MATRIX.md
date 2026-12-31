@@ -1,6 +1,6 @@
 # QA matrix
 
-Physics Lab 360 2.0.0, 2026-12-31. Written by `node tools/docs.mjs` from `tests/results`.
+Physics Lab 360 2.0.1, 2026-12-31. Written by `node tools/docs.mjs` from `tests/results`.
 
 **Where this was tested:** headless Chromium on a Linux computer without a graphics card, pretending to be a phone of 390×844. **No real phone, no Safari and no real screen reader has been used.** See `LIMITATIONS.md`.
 
@@ -11,7 +11,7 @@ Physics Lab 360 2.0.0, 2026-12-31. Written by `node tools/docs.mjs` from `tests/
 | Clock, speed, quality control, saved data, worked examples, words | 29 of 29 |
 | Every experiment played through, 2D drawing | 100 of 100 |
 | Every experiment played through, 3D (WebGL) | 100 of 100 |
-| Screens, fingers, keys, saving, faults, long use | 41 of 41 |
+| Screens, fingers, keys, saving, faults, long use | 45 of 45 |
 
 ## Every experiment
 
@@ -155,12 +155,16 @@ Complete in both renderers: **100 of 100**.
 | damaged saved data: the app starts and keeps the old text | ✓ |  |
 | typed values: letters, huge, negative, comma, markup | ✓ |  |
 | finishing ten earns a badge; progress counts them | ✓ |  |
-| upgrade from version 1 on the same address: work kept, new version shown, old offline copy replaced | ✓ | version 1 to 2.0.0 |
+| upgrade from version 1 on the same address: work kept, new version shown, old offline copy replaced | ✓ | version 1 to 2.0.1 |
 | offline: opened galleries work, others explain and offer a retry; keeping all ten works | ✓ |  |
 | a gallery that fails to download: reason, retry, and the rest stays usable | ✓ |  |
 | missing pictures leave no broken images | ✓ |  |
 | start on a 10 Mbit/s line with a phone four times slower than this computer | ✓ | first picture 200 ms, usable 1239 ms, 429 KB sent, compressed as GitHub Pages does |
 | 2D drawing: every gauge shows its needle and its whole face | ✓ | 24 gauges looked at |
+| words are easy to read: both, light | ✓ |  |
+| words are easy to read: en, dark | ✓ |  |
+| words are easy to read: zh, light | ✓ |  |
+| words are easy to read: both, dark | ✓ |  |
 | time machine: stops at key moments, ghost, saved moment comes back | ✓ | froze at 0.903 s |
 | data lab: the point under the finger, the CSV and the engine agree | ✓ | at 0.861 s the graph reads 0.364, the engine 0.364 |
 | demonstration, 9:16 frame, big screen, picture and tour | ✓ |  |
