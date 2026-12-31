@@ -1,6 +1,6 @@
 # Source register
 
-Every page was opened and read on 2026-12-30. The note is the statement that the lesson relies on, in our own words.
+Every page was opened and read on 2026-12-30 for version 1. Version 2 uses the same sources and the same formulas. The note is the statement that the lesson relies on, in our own words.
 Pages marked "idea only" support the idea but do not print the exact formula.
 
 | Source | Publisher | Supports | Experiments |

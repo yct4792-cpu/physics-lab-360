@@ -1,12 +1,13 @@
 {
  "name": "physics-lab-360",
- "version": "1.0.0",
+ "version": "2.0.0",
  "private": true,
  "type": "module",
  "scripts": {
   "build": "python3 -I tools/build.py",
   "reference": "node tests/reference/reference.cjs",
   "test:numeric": "node tests/numeric.mjs",
+  "test:engine": "node tests/engine.mjs",
   "test:ui": "node tests/ui.mjs",
   "site": "cp -R dist/. ."
  },

@@ -1,40 +1,314 @@
-/* The app: one clock, one stage, five places. */
-import { $, $$, el, icon, toast, sheet } from './ui/dom.js'; import { T, H, B, num, esc, setLang, lang } from './core/i18n.js'; import * as store from './core/store.js'; import * as audio from './core/audio.js'; import { Stage, canGL } from './core/stage.js'; import { Lab, id3, charts, inputsText } from './ui/lab.js'; import { MODELS, RIGS, WORLD_OF } from './cases/index.js'; import { TEXT, TITLES, WORLDS } from './locales/index.js'; import { pageNotebook, pageProgress, pageSettings, pageSources } from './ui/pages.js'; import { Explore } from './ui/explore.js'; import { VERSION } from './version.js';
-const NAV = [['lab', 'lab', ['Lab', '实验室']], ['explore', 'walk', ['Explore', '探索']], ['notebook', 'book', ['Notebook', '笔记']], ['progress', 'star', ['Progress', '进度']], ['settings', 'gear', ['Settings', '设置']]];
+/* The app: one loop, one stage, five places. */
+import { $, $$, el, icon, toast, sheet } from './ui/dom.js';
+import { T, H, B, esc, setLang } from './core/i18n.js';
+import * as store from './core/store.js';
+import * as audio from './core/audio.js';
+import { Loop } from './core/loop.js';
+import { Stage } from './core/stage.js';
+import { Kit } from './core/kit.js';
+import { need, later, WORLD_OF } from './cases/pack.js';
+import { TITLES, WORLDS } from './locales/heads.js';
+import { Lab, id3 } from './ui/lab.js';
+import { Home } from './ui/home.js';
+import { pageExplore } from './ui/catalogue.js';
+import { pageNotebook } from './ui/notebook.js';
+import { pageProgress, pageSettings, pageSources } from './ui/pages.js';
+import { Walk } from './ui/walk.js';
+import { Show, welcome } from './ui/show.js';
+import { report } from './ui/report.js';
+import { VERSION } from './version.js';
+const NAV = [
+  ['home', 'home', ['Home', '首页']],
+  ['explore', 'search', ['Explore', '探索']],
+  ['lab', 'flask', ['Lab', '实验室']],
+  ['notebook', 'book', ['Notebook', '笔记']],
+  ['progress', 'star', ['Progress', '进度']],
+];
+const hashId = () => {
+  const n = +(location.hash.match(/^#(?:e|lab-)?(\d{1,3})$/) || [])[1];
+  return n >= 1 && n <= 100 ? n : 0;
+};
 class App {
   constructor() {
-    const d = store.load(); this.d = d; if (!d.set.lang) d.set.lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'both'; if (d.set.motion === null) d.set.motion = !matchMedia('(prefers-reduced-motion: reduce)').matches; this.look(); this.root = $('#app'); this.host = el('<div class="stagewrap"></div>'); this.fps = 60;
-    this.main = $('#page'); this.nav(); this.stage = new Stage(this.host, { renderer: d.set.renderer, quality: d.set.quality, motion: d.set.motion, oninput: (k, v) => this.lab.set(k, v), onfallback: w => this.fell(w) }); this.lab = new Lab(this); this.exp = new Explore(this); audio.setSound(false);
-    const h = +(location.hash.match(/^#(?:e|lab-)?(\d{1,3})$/) || [])[1]; const id = h || d.last || 1; this.go('lab', () => this.lab.open(id, { snap: !h ? d.snap : null })); if (this.stage.fallback) this.fell(this.stage.fallback);
-    addEventListener('hashchange', () => { const n = +(location.hash.match(/^#(?:e|lab-)?(\d{1,3})$/) || [])[1]; if (n >= 1 && n <= 100 && n !== this.lab.id) this.go('lab', () => this.lab.open(n)); });
-    addEventListener('visibilitychange', () => { if (document.hidden) { this.lab.st?.pause(); audio.stop(); this.keep(); } else this.last = 0; }); addEventListener('pagehide', () => this.keep()); addEventListener('keydown', e => this.key(e)); addEventListener('storage', e => { if (e.key === 'physics-lab-360' && e.newValue) toast(H(['Another tab saved newer work.', '另一个标签页保存了新的进度。'])); });
-    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => this.look()); setInterval(() => { if (this.page === 'lab' && this.lab.st?.t) this.keep(); }, 5000); document.documentElement.classList.add('ready'); $('#boot')?.remove(); requestAnimationFrame(t => this.loop(t)); if (!store.ok) toast(H(['This browser isn’t saving. Use Settings to export your work.', '此浏览器无法保存。请在设置中导出。']), 5000);
+    const d = store.load();
+    if (!d.set.lang) d.set.lang = /^zh/i.test(navigator.language || '') ? 'zh' : 'both';
+    if (d.set.motion === null) d.set.motion = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.look();
+    this.host = el('<div class="stagewrap"></div>');
+    this.main = $('#page');
+    this.nav();
+    this.stage = new Stage(this.host, {
+      preset: d.set.preset,
+      motion: d.set.motion,
+      oninput: (k, v) => this.lab.pull(k, v),
+      ongrab: (k, on, moved, g) => this.lab.grabbed(k, on, moved, g),
+      ontap: () => this.show.tap?.(),
+      ontouch: () => this.lab.touched(),
+      onfallback: (w) => this.fell(w),
+    });
+    if (d.set.focus) this.stage.focus = true;
+    this.lab = new Lab(this);
+    this.home = new Home(this);
+    this.walk = new Walk(this);
+    this.show = new Show(this);
+    audio.setSound(false);
+    this.events();
+    this.loop = new Loop((dt) => this.frame(dt));
+    this.loop.cap = this.stage.lv.cap || 0;
+    const h = hashId();
+    if (h) this.openLab(h, { now: 1 });
+    else this.go('home');
+    document.documentElement.classList.add('ready');
+    $('#boot')?.remove();
+    this.loop.start();
+    if (this.stage.fallback) setTimeout(() => this.fell(this.stage.fallback), 900);
+    if (!store.ok) toast(H(['This browser isn’t saving. Use Settings to export your work.', '此浏览器无法保存。请在设置中导出。']), 6000);
+    if (!d.seen.intro && !h) welcome(this);
   }
-  keep() { this.d = store.data; if (this.lab?.st) store.data.snap = this.lab.st.snapshot(); store.save(); }
-  look() { const s = store.data.set, r = document.documentElement; setLang(s.lang); const dark = s.theme === 'dark' || (s.theme === 'auto' && (r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)); r.classList.toggle('dark', dark); r.classList.toggle('hc', !!s.contrast); r.classList.toggle('still', !s.motion); }
-  nav() { $('#nav').innerHTML = NAV.map(([k, i, n]) => `<button data-nav="${k}">${icon(i)}<span>${H(n)}</span></button>`).join(''); $('#nav').setAttribute('aria-label', T(['Main', '主导航'])); $('#nav').onclick = e => { const b = e.target.closest('[data-nav]'); if (b) this.go(b.dataset.nav); }; this.mark(); }
-  mark() { $$('[data-nav]').forEach(b => b.dataset.nav === this.page ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); }
-  go(p, then) { const was = this.page; if (was === 'lab' && p !== 'lab') this.lab.leave(); if (was === 'explore' && p !== 'explore') this.exp.leave(); this.page = p; this.main.onclick = this.main.oninput = this.main.onchange = null; this.main.className = 'p-' + p; this.host.remove(); this.main.scrollTop = 0; if (p === 'lab') { if (then) { this.lab.root = null; then(); } this.lab.mount(this.main); } else if (p === 'explore') this.exp.mount(this.main); else { this.stage.setGhost?.(null); ({ notebook: pageNotebook, progress: pageProgress, settings: pageSettings, sources: pageSources })[p](this, this.main); document.title = T(NAV.find(n => n[0] === p)?.[2] || ['Sources', '资料来源']) + ' · Physics Lab 360'; } this.mark(); }
-  openLab(id, o) { this.iris(() => this.go('lab', () => this.lab.open(id, o))); }
-  relabel() { this.look(); this.nav(); if (this.page === 'lab') this.lab.relabel(); else this.go(this.page); }
-  /* round wipe between experiments; skipped with reduced motion */
-  iris(f) { if (!store.data.set.motion) return f(); const v = el('<div class="iris"></div>'); document.body.append(v); setTimeout(() => { try { f(); } finally { v.classList.add('out'); setTimeout(() => v.remove(), 420); } }, 260); }
-  loop(t) { requestAnimationFrame(t => this.loop(t)); if (document.hidden || window.__hold) { this.last = 0; return; } const dt = this.last ? Math.min(.1, (t - this.last) / 1000) : 1 / 60; this.last = t; this.fps += (1 / Math.max(.004, dt) - this.fps) * .03; try { if (this.page === 'lab') { this.lab.frame(dt); if (this.lab.st?.on && (this.fc = (this.fc || 0) + 1) % 120 === 0) this.stage.tune(this.fps); } else if (this.page === 'explore') this.exp.frame(dt); } catch (e) { if (!this.broke) { this.broke = 1; console.error(e); toast(H(['Something went wrong here. Reset the experiment or pick another one.', '这里出了点问题，请重置或换一个实验。']), 5000); setTimeout(() => this.broke = 0, 4000); } } }
-  fell(w) { toast(H(w === 'lost' ? ['3D graphics stopped, so the drawing moved to the 2D canvas. Everything still works.', '3D图形中断，已改用2D画布，功能不变。'] : ['This device has no WebGL, so experiments are drawn on a 2D canvas. Everything still works.', '此设备没有WebGL，实验改用2D画布绘制，功能不变。']), 5200); }
-  key(e) { if (e.target.closest?.('input,textarea,select,.veil') || e.metaKey || e.ctrlKey || e.altKey) return; const onBtn = e.target.closest?.('button,a,summary'); if (this.page === 'explore') return this.exp.key(e, true); if (this.page !== 'lab') return; const s = this.stage, L = this.lab, k = e.key; if (k === ' ' && !onBtn) { e.preventDefault(); L.run(); } else if (k === 'r' || k === 'R') { L.st.t = 0; L.st.play(); L.tick(1); } else if (k >= '1' && k <= '5') L.go(+k - 1); else if (k === 'h' || k === 'H') s.home(); else if (k === '+' || k === '=') s.zoom = Math.min(4, s.zoom * 1.12); else if (k === '-') s.zoom = Math.max(.45, s.zoom / 1.12); else if (document.activeElement === s.canvas && /^Arrow/.test(k)) { e.preventDefault(); s.goal = null; if (k === 'ArrowLeft') s.az -= .09; if (k === 'ArrowRight') s.az += .09; if (k === 'ArrowUp') s.el = Math.min(1.45, s.el + .06); if (k === 'ArrowDown') s.el = Math.max(-.15, s.el - .06); } else if (k === 'Escape' && this.cr) this.creator(false); }
-  /* pick any experiment by number, name or list */
+  events() {
+    addEventListener('hashchange', () => {
+      const n = hashId();
+      if (n && n !== this.lab.id) this.openLab(n);
+    });
+    addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        /* the clock waits; nothing is caught up when the learner comes back */
+        this.lab.clk?.pause();
+        this.lab.redrawTransport();
+        audio.stop();
+        this.keep();
+      } else this.stage.gov?.settle(1500);
+    });
+    addEventListener('pagehide', () => this.keep());
+    addEventListener('keydown', (e) => this.key(e));
+    addEventListener('storage', (e) => {
+      if (e.key === 'physics-lab-360' && e.newValue) toast(H(['Another tab saved newer work.', '另一个标签页保存了新的进度。']));
+    });
+    for (const s of ['online', 'offline']) addEventListener(s, () => document.documentElement.classList.toggle('off', !navigator.onLine));
+    document.documentElement.classList.toggle('off', navigator.onLine === false);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => this.look());
+    setInterval(() => {
+      if (this.page === 'lab' && this.lab.st) this.keep();
+    }, 5000);
+  }
+  keep() {
+    if (this.lab?.st) store.data.snap = this.lab.st.snapshot();
+    store.save();
+  }
+  look() {
+    const s = store.data.set,
+      r = document.documentElement;
+    setLang(s.lang);
+    const dark = s.theme === 'dark' || (s.theme === 'auto' && (r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches));
+    r.classList.toggle('dark', dark);
+    r.classList.toggle('hc', !!s.contrast);
+    r.classList.toggle('still', !s.motion);
+    r.dataset.level = s.level;
+    $('meta[name="theme-color"]')?.setAttribute('content', dark ? '#12181b' : '#f4f1ea');
+  }
+  nav() {
+    $('#nav').innerHTML = NAV.map(([k, i, n]) => `<button data-nav="${k}">${icon(i)}<span>${H(n)}</span></button>`).join('');
+    $('#nav').setAttribute('aria-label', T(['Main', '主导航']));
+    $('#nav').onclick = (e) => {
+      const b = e.target.closest('[data-nav]');
+      if (b) this.go(b.dataset.nav);
+    };
+    this.mark();
+  }
+  mark() {
+    const p = { settings: '', sources: '', walk: 'explore' }[this.page] ?? this.page;
+    $$('[data-nav]').forEach((b) => (b.dataset.nav === p ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+  }
+  go(p, o) {
+    const was = this.page;
+    if (p === 'walk' && this.stage.soft) {
+      toast(H(['The walk needs 3D graphics. The same hundred experiments are here.', '漫步需要3D图形。同样的一百个实验都在这里。']));
+      p = 'explore';
+    }
+    if (was === 'lab' && p !== 'lab') this.lab.leave();
+    if (was === 'home' && p !== 'home') this.home.leave();
+    if (was === 'walk' && p !== 'walk') this.walk.leave();
+    if (p === 'lab' && !this.lab.st) return this.openLab(store.data.last || 1, { snap: 1 });
+    this.page = p;
+    document.documentElement.dataset.page = p;
+    this.main.onclick = this.main.oninput = this.main.onchange = null;
+    this.main.className = 'p-' + p;
+    this.host.remove();
+    this.main.scrollTop = 0;
+    this.loop?.clear();
+    if (p === 'lab') this.lab.mount(this.main);
+    else if (p === 'home') this.home.mount(this.main);
+    else if (p === 'walk') this.walk.mount(this.main);
+    else {
+      this.stage.unload();
+      ({ explore: pageExplore, notebook: pageNotebook, progress: pageProgress, settings: pageSettings, sources: pageSources })[p](this, this.main, o);
+      const n = NAV.find((n) => n[0] === p)?.[2] || (p === 'settings' ? ['Settings', '设置'] : ['Sources', '资料来源']);
+      document.title = T(n) + ' · Physics Lab 360';
+    }
+    this.mark();
+    if (p !== 'lab' && hashId()) history.replaceState(null, '', location.pathname + location.search);
+  }
+  /** opens an experiment; its gallery is fetched first when needed, with a visible state and a way to try again */
+  async openLab(id, o = {}) {
+    id = Math.min(100, Math.max(1, Math.round(id) || 1));
+    const w = WORLD_OF(id),
+      turn = (this.turn = (this.turn || 0) + 1);
+    let slow = setTimeout(() => this.wait(id), 120);
+    try {
+      await need(w);
+    } catch {
+      clearTimeout(slow);
+      if (turn !== this.turn) return;
+      this.wait(id, 1, o);
+      return;
+    }
+    clearTimeout(slow);
+    if (turn !== this.turn) return;
+    this.fade(() => {
+      this.wait(0);
+      if (this.page !== 'lab') this.lab.root = null;
+      this.lab.open(id, o);
+      if (this.page !== 'lab') this.go('lab');
+      later((w % 10) + 1);
+    }, o.now);
+  }
+  report(id) {
+    return report(this, id);
+  }
+  wait(id, bad, o) {
+    $('#wait')?.remove();
+    if (!id) return;
+    const w = WORLD_OF(id),
+      b = el(
+        `<div id="wait" role="status"><div><b>${H(WORLDS[w])}</b><p>${bad ? H(navigator.onLine === false ? ['This gallery is not on your device yet, and there is no internet.', '此展厅尚未下载，而且现在没有网络。'] : ['This gallery did not load.', '此展厅未能加载。']) : H(['Opening the gallery', '正在打开展厅'])}</p>${bad ? `<div class="row"><button class="go" data-r>${H(['Try again', '重试'])}</button><button class="ln" data-x>${H(['Back', '返回'])}</button></div>` : '<i class="load"></i>'}</div></div>`,
+      );
+    b.onclick = (e) => {
+      if (e.target.closest('[data-r]')) this.openLab(id, o);
+      if (e.target.closest('[data-x]')) this.wait(0);
+    };
+    document.body.append(b);
+    if (bad) $('[data-r]', b).focus();
+  }
+  /** a quarter of a second of fade between experiments; none with reduced motion */
+  fade(f, now) {
+    if (now || !store.data.set.motion || document.hidden) return f();
+    const v = el('<div class="fade"></div>');
+    document.body.append(v);
+    requestAnimationFrame(() => v.classList.add('in'));
+    setTimeout(() => {
+      try {
+        f();
+      } finally {
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            v.classList.remove('in');
+            setTimeout(() => v.remove(), 260);
+          }),
+        );
+      }
+    }, 130);
+  }
+  relabel() {
+    this.look();
+    this.nav();
+    if (this.page === 'lab') this.lab.relabel();
+    else this.go(this.page);
+  }
+  frame(dt) {
+    try {
+      if (this.page === 'lab') this.lab.frame(dt);
+      else if (this.page === 'home') this.home.frame(dt);
+      else if (this.page === 'walk') this.walk.frame(dt.view);
+      if (this.page === 'lab' || this.page === 'home' || this.page === 'walk') {
+        /* every drawing page is watched, also while the experiment rests */
+        if (dt.sim) this.stage.gov?.sample(dt.sim * 1000);
+      }
+      this.show.frame(dt);
+    } catch (e) {
+      if (!this.broke) {
+        this.broke = 1;
+        console.error(e);
+        toast(H(['Something went wrong here. Reset the experiment or pick another one.', '这里出了点问题，请重置或换一个实验。']), 5000);
+        setTimeout(() => (this.broke = 0), 4000);
+      }
+    }
+  }
+  fell(w) {
+    toast(
+      H(
+        w === 'lost'
+          ? ['3D graphics stopped, so the drawing moved to 2D. Your experiment carries on.', '3D图形中断，已改用2D绘制，实验继续。']
+          : ['No 3D graphics on this device, so experiments are drawn in 2D.', '此设备没有3D图形，实验改用2D绘制。'],
+      ),
+      5200,
+    );
+  }
+  key(e) {
+    if (e.target.closest?.('input,textarea,select,.veil')) return;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && this.page === 'lab') {
+      e.preventDefault();
+      return this.lab.undo();
+    }
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (this.show.on) return this.show.key(e);
+    if (this.page === 'walk') return this.walk.key(e, true);
+    if (this.page === 'lab') this.lab.key(e);
+  }
+  /** pick any experiment by number or name */
   picker() {
-    const row = n => { const c = store.data.cards[n]; return `<button data-e="${n}" class="${n === this.lab.id ? 'cur' : ''}"><img src="pics/${id3(n)}.webp" alt="" loading="lazy" width="56" height="56" onerror="this.remove()"><b>${id3(n)}</b><span>${H(TITLES[n])}</span>${store.done(n) ? icon('check', 18) : c?.recs?.length ? '<i class="half"></i>' : ''}</button>`; };
-    const list = f => { const q = f.trim().toLowerCase(), hit = n => !q || String(n) === String(+q) || id3(n).includes(q) || TITLES[n].join(' ').toLowerCase().includes(q) || TEXT[n].g.some(g => g.includes(q)) || TEXT[n].q.join(' ').toLowerCase().includes(q); let o = ''; for (let w = 1; w <= 10; w++) { const r = []; for (let n = w * 10 - 9; n <= w * 10; n++) if (MODELS[n] && hit(n)) r.push(row(n)); if (r.length) o += `<details class="wd"${q || w === WORLD_OF(this.lab.id) ? ' open' : ''}><summary><b>${String(w).padStart(2, '0')}</b> ${H(WORLDS[w])}<i>${store.doneIn(w)}/10</i></summary><div class="ls">${r.join('')}</div></details>`; } return o || `<p class="sub">${H(['Nothing found. Try a number from 1 to 100.', '没有找到。试试1到100的数字。'])}</p>`; };
-    const s = sheet(`<header><h2>${H(['Choose an experiment', '选择实验'])}</h2><button class="ib" data-close aria-label="${T(['Close', '关闭'])}">${icon('x')}</button></header><input class="find" data-first type="search" placeholder="${T(['Number or word', '编号或关键词'])}" aria-label="${T(['Search experiments', '搜索实验'])}"><div class="res">${list('')}</div>`, { cls: 'tall', label: T(['Choose an experiment', '选择实验']) }); $('.find', s.d).oninput = e => $('.res', s.d).innerHTML = list(e.target.value); s.d.addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (b) { s.close(); this.openLab(+b.dataset.e); } }); $('.cur', s.d)?.scrollIntoView({ block: 'center' });
+    const cur = this.lab.id,
+      row = (n) =>
+        `<button data-e="${n}" class="${n === cur ? 'cur' : ''}"><img src="pics/${id3(n)}.webp" alt="" loading="lazy" width="64" height="48" onerror="this.remove()"><b>${id3(n)}</b><span>${H(TITLES[n])}</span>${store.done(n) ? icon('check', 18) : store.part(n) ? '<i class="half"></i>' : ''}</button>`,
+      list = (f) => {
+        const q = f.trim().toLowerCase(),
+          hit = (n) => !q || String(n) === String(+q) || id3(n).includes(q) || TITLES[n].join(' ').toLowerCase().includes(q);
+        let o = '';
+        for (let w = 1; w <= 10; w++) {
+          const r = [];
+          for (let n = w * 10 - 9; n <= w * 10; n++) if (hit(n)) r.push(row(n));
+          if (r.length)
+            o += `<details class="wd"${q || w === WORLD_OF(cur) ? ' open' : ''}><summary><b>${String(w).padStart(2, '0')}</b> ${H(WORLDS[w])}<i>${store.doneIn(w)}/10</i></summary><div class="ls">${r.join('')}</div></details>`;
+        }
+        return o || `<p class="sub">${H(['Nothing found. Try a number from 1 to 100.', '没有找到。试试1到100的数字。'])}</p>`;
+      };
+    const s = sheet(
+      `<header><h2>${H(['Choose an experiment', '选择实验'])}</h2><button class="ib" data-close aria-label="${T(['Close', '关闭'])}">${icon('x')}</button></header><input class="find" data-first type="search" placeholder="${T(['Number or word', '编号或关键词'])}" aria-label="${T(['Search experiments', '搜索实验'])}"><div class="res">${list('')}</div>`,
+      { cls: 'tall', label: T(['Choose an experiment', '选择实验']) },
+    );
+    $('.find', s.d).oninput = (e) => ($('.res', s.d).innerHTML = list(e.target.value));
+    s.d.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-e]');
+      if (b) {
+        s.close();
+        this.openLab(+b.dataset.e);
+      }
+    });
+    $('.cur', s.d)?.scrollIntoView({ block: 'center' });
   }
-  badge(w) { sheet(`<div class="bdg"><div class="medal w${w}">${icon('star', 64)}</div><h2>${H([`${WORLDS[w][0]} complete`, `${WORLDS[w][1]}已完成`])}</h2>${B(['Ten comparisons and ten challenges. The badge is on your Progress page.', '十次比较和十个挑战全部完成。徽章在进度页。'])}<button class="go" data-close data-first>${H(['Keep going', '继续'])}</button></div>`, { label: T(['World badge', '世界徽章']) }); }
-  /* 9:16 view for recording the screen */
-  creator(on) {
-    if (on === !!this.cr) return; if (!on) { this.cr.box.remove(); this.cr = null; document.body.classList.remove('creator'); this.stage.shift = 0; this.stage.pad = null; this.stage.inset = 50; this.lab.root.querySelector('.view').prepend(this.host); this.stage.resize(true); return; }
-    const x = TEXT[this.lab.id], box = el(`<div class="cre"><div class="f916"><div class="hk"><b>${id3(this.lab.id)}</b><p>${H(x.q)}</p></div><div class="cap" aria-live="polite"></div><div class="big"><span></span><b></b></div><div class="sn"></div></div><div class="ctr"><button class="ib" data-c="x" aria-label="${T(['Leave creator view', '退出竖屏'])}">${icon('x')}</button><button class="ib" data-c="run" aria-label="${T(['Run', '运行'])}">${icon('play')}</button><button class="sp" data-c="sp">${this.lab.st.speed}×</button><button class="ib" data-c="spin" aria-pressed="false" aria-label="${T(['Slow camera turn', '镜头缓慢旋转'])}">${icon('replay')}</button></div></div>`); document.body.append(box); document.body.classList.add('creator'); $('.f916', box).prepend(this.host); this.cr = { box, spin: false, cap: '' }; this.stage.pad = [1.3]; this.stage.inset = 0; this.stage.shift = .01; this.stage.resize(true); let hide; const wake = () => { box.classList.remove('quiet'); clearTimeout(hide); hide = setTimeout(() => box.classList.add('quiet'), 2600); }; wake(); box.addEventListener('pointerdown', wake); box.addEventListener('focusin', wake);
-    box.onclick = e => { const c = e.target.closest('[data-c]')?.dataset.c, st = this.lab.st; if (c === 'x') this.creator(false); if (c === 'run') { st.t = 0; st.play(); this.lab.tick(1); } if (c === 'sp') { st.speed = { 1: .5, .5: .25, .25: 1 }[st.speed]; e.target.closest('button').textContent = st.speed + '×'; this.lab.tick(1); } if (c === 'spin') { this.cr.spin = !this.cr.spin; e.target.closest('button').setAttribute('aria-pressed', this.cr.spin); } }; this.crTick(null); }
-  crTick(r) { const c = this.cr, L = this.lab, m = L.m, x = TEXT[L.id]; if (!c) return; const s = L.st.state(), g = m.ins[0], v = r === null ? num(g.f(s, L.st.i), g.d) + ' ' + g.u : num(r, m.out.d) + ' ' + m.out.u; $('.big span', c.box).innerHTML = H(r === null ? g.n : m.out.n); $('.big b', c.box).textContent = v; const cap = r === null ? (L.st.t > 0 ? inputsText(m, L.st.i) : T(x.cue)) : T(x.why); if (cap !== c.cap) { c.cap = cap; $('.cap', c.box).textContent = cap; } $('.sn', c.box).textContent = $('.note', L.root)?.textContent || ''; if (c.spin) { this.stage.goal = null; this.stage.az += .012; } }
+  /** new badges, one calm line; a whole gallery gets a small ceremony */
+  earned(list, w) {
+    if (w)
+      return void sheet(
+        `<div class="bdg"><div class="medal w${w}">${icon('star', 64)}</div><h2>${H([`${WORLDS[w][0]} complete`, `${WORLDS[w][1]}已完成`])}</h2>${B(['Ten comparisons and ten challenges. The badge is on your Progress page.', '十次比较和十个挑战全部完成。徽章在进度页。'])}<button class="go" data-close data-first>${H(['Keep going', '继续'])}</button></div>`,
+        { label: T(['Gallery badge', '展厅徽章']) },
+      );
+    if (list?.length) toast(`${icon('star', 18)} ${list.map((k) => H(store.BADGES[k])).join(', ')}`, 3800);
+  }
 }
-const boot = () => { try { window.PL360 = new App(); window.PL360.store = store; window.PL360.version = VERSION; } catch (e) { console.error(e); const b = $('#boot') || el('<div id="boot"></div>'); b.innerHTML = `<p>The lab could not start. 实验室无法启动。</p><p><small>${esc(e.message)}</small></p><button onclick="location.reload()">Retry 重试</button> <button onclick="try{localStorage.setItem('pl360-canvas','1')}catch(e){};window.__noGL=1;location.reload()">2D canvas 画布模式</button>`; document.body.append(b); } };
-try { if (localStorage.getItem('pl360-canvas')) window.__noGL = 1; } catch { } boot();
+const boot = () => {
+  try {
+    window.PL360 = new App();
+    window.PL360.store = store;
+    window.PL360.version = VERSION;
+    window.PL360.Kit = Kit;
+  } catch (e) {
+    console.error(e);
+    const b = $('#boot') || el('<div id="boot"></div>');
+    b.innerHTML = `<p>The lab could not start. 实验室无法启动。</p><p><small>${esc(e.message)}</small></p><button onclick="location.reload()">Retry 重试</button> <button onclick="try{localStorage.setItem('pl360-canvas','1')}catch(e){};window.__noGL=1;location.reload()">2D 画布模式</button>`;
+    document.body.append(b);
+  }
+};
+try {
+  if (localStorage.getItem('pl360-canvas')) window.__noGL = 1;
+} catch {}
+boot();

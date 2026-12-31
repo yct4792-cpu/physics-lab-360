@@ -1,4382 +1,1471 @@
 {
  "project": "Physics Lab 360",
- "written": "2026-12-30",
- "note": "No third-party images, models, fonts or sounds are used. Sound is synthesised while the app runs. Third-party code: three.js 0.169.0 (MIT).",
- "images": [
+ "version": "2.0.0",
+ "written": "2026-12-31",
+ "note": "No third-party images, 3D models, textures, fonts, icons or sounds are used. Every apparatus and room is built from geometry in code, surfaces are drawn by code when the app starts, sound is synthesised while it runs, icons are paths written for this project.",
+ "thirdParty": [
   {
-   "path": "assets/references/w01/board.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    1920,
-    720
-   ],
-   "maps_to": {
-    "world": 1,
-    "experiment": 1,
-    "view": "board"
-   },
-   "bytes": 109718,
-   "sha256": "09305d4ed270124b16c98da57866c24904f6c84b9fead7d8b827a0714480a7a3"
+   "name": "three.js",
+   "version": "0.169.0",
+   "licence": "MIT",
+   "use": "3D drawing, part of app.js",
+   "text": "LICENSES.txt"
   },
   {
-   "path": "assets/references/w01/cutaway.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 1,
-    "experiment": 1,
-    "view": "cutaway"
-   },
-   "bytes": 10564,
-   "sha256": "29bff91bdf3836d0ae3bfa44145ca98c484e7591e65ec189ddcf4100c38b4e80"
+   "name": "esbuild",
+   "version": "0.24.0",
+   "licence": "MIT",
+   "use": "build tool only, not shipped"
   },
   {
-   "path": "assets/references/w01/end.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 1,
-    "experiment": 1,
-    "view": "end"
-   },
-   "bytes": 28012,
-   "sha256": "2a5231ab53bbc25346ff653483222d6253321b5ad34f4b65c2fe690133462edb"
+   "name": "puppeteer-core",
+   "version": "26.3.0",
+   "licence": "Apache-2.0",
+   "use": "tests only, not shipped"
   },
   {
-   "path": "assets/references/w01/front.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 1,
-    "experiment": 1,
-    "view": "front"
-   },
-   "bytes": 22330,
-   "sha256": "4e1a5c8a699d7c6aff4fdd2f9beff84dc7e6d2bb9c041ed1f2c32532f2f6475d"
+   "name": "@sparticuz/chromium",
+   "version": "158.0.1",
+   "licence": "MIT",
+   "use": "tests only, not shipped"
   },
   {
-   "path": "assets/references/w01/joint.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 1,
-    "experiment": 1,
-    "view": "joint"
-   },
-   "bytes": 22106,
-   "sha256": "2932b4bbe230b0490996cbd7cfeb6a901bdc7429a181a4be6646721c684fa02d"
-  },
-  {
-   "path": "assets/references/w01/side.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 1,
-    "experiment": 1,
-    "view": "side"
-   },
-   "bytes": 19840,
-   "sha256": "d97f693289dfd7bc55905cd0dcac4df40e36a964a6ca0015489a9e54db89958e"
-  },
-  {
-   "path": "assets/references/w01/start.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 1,
-    "experiment": 1,
-    "view": "start"
-   },
-   "bytes": 27100,
-   "sha256": "e7964b76ab4e50bdf6e1014a0dd297622d0ca84c72456c6f3441b41a3186d09a"
-  },
-  {
-   "path": "assets/references/w01/top.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 1,
-    "experiment": 1,
-    "view": "top"
-   },
-   "bytes": 15834,
-   "sha256": "36effbd5dfcb66d1c4b346b37d04444c0b89d9b4cd66a04e08baba8db1347546"
-  },
-  {
-   "path": "assets/references/w01/wide.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 1,
-    "experiment": 1,
-    "view": "wide"
-   },
-   "bytes": 20842,
-   "sha256": "05faa4b4ce65791e221d539700c4a1cf7e34868cb373384134436cc5eb7b66ea"
-  },
-  {
-   "path": "assets/references/w02/board.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    1920,
-    720
-   ],
-   "maps_to": {
-    "world": 2,
-    "experiment": 16,
-    "view": "board"
-   },
-   "bytes": 104912,
-   "sha256": "18a442a42ce1c2f98a651e9007182a64cb22e3796129c7bb58c9d191426a265e"
-  },
-  {
-   "path": "assets/references/w02/cutaway.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 2,
-    "experiment": 16,
-    "view": "cutaway"
-   },
-   "bytes": 6854,
-   "sha256": "5b9583c5aa8926cb82514a1c7a65ee235015cd0c88251d1ddc33d13516cbf1e3"
-  },
-  {
-   "path": "assets/references/w02/end.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 2,
-    "experiment": 16,
-    "view": "end"
-   },
-   "bytes": 24412,
-   "sha256": "ebfd3f36c775c83baecb68a12f04888b8e82fa9dd6387a4c9b05672b800938ba"
-  },
-  {
-   "path": "assets/references/w02/front.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 2,
-    "experiment": 16,
-    "view": "front"
-   },
-   "bytes": 18178,
-   "sha256": "acf66e8c2991f07eb1f354fc5e7bc1bcf454ce828fc33da08147345d31263998"
-  },
-  {
-   "path": "assets/references/w02/joint.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 2,
-    "experiment": 16,
-    "view": "joint"
-   },
-   "bytes": 25874,
-   "sha256": "9be6e37566287e442ed33ef4e2f5ab53735400d949d99b008e3680547dc33e68"
-  },
-  {
-   "path": "assets/references/w02/side.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 2,
-    "experiment": 16,
-    "view": "side"
-   },
-   "bytes": 19838,
-   "sha256": "268b9a0e9e5d3cda82b9cf7ce02b7ca83df3636d4c71dbc3ce3feb02829bbc13"
-  },
-  {
-   "path": "assets/references/w02/start.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 2,
-    "experiment": 16,
-    "view": "start"
-   },
-   "bytes": 24082,
-   "sha256": "6e1a1c18f0d9caa995622c90b3b004d1839fb7873b71c07f6a5e27e026663474"
-  },
-  {
-   "path": "assets/references/w02/top.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 2,
-    "experiment": 16,
-    "view": "top"
-   },
-   "bytes": 13330,
-   "sha256": "4397e4a545415aaed8efde7246d32e9863c5ac015c2a0a9ecd6e4e377beef5c7"
-  },
-  {
-   "path": "assets/references/w02/wide.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 2,
-    "experiment": 16,
-    "view": "wide"
-   },
-   "bytes": 20494,
-   "sha256": "ab64b8bab81a214009d5d023f81d892e1c093219c6ac6c4d9c4087a721b68e30"
-  },
-  {
-   "path": "assets/references/w03/board.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    1920,
-    720
-   ],
-   "maps_to": {
-    "world": 3,
-    "experiment": 29,
-    "view": "board"
-   },
-   "bytes": 109190,
-   "sha256": "51784516746c76e40e30703409efd2c4b54086b23d632a8fab5b438bea18176d"
-  },
-  {
-   "path": "assets/references/w03/cutaway.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 3,
-    "experiment": 29,
-    "view": "cutaway"
-   },
-   "bytes": 8184,
-   "sha256": "0762c778a19b91b9684c739666681fd60961401a67b27ae6caa05262a5f4c0ac"
-  },
-  {
-   "path": "assets/references/w03/end.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 3,
-    "experiment": 29,
-    "view": "end"
-   },
-   "bytes": 26768,
-   "sha256": "3364a58bf521373f97828a1a54125c50ca1fbbcf9b920348675e3f0ec172abd9"
-  },
-  {
-   "path": "assets/references/w03/front.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 3,
-    "experiment": 29,
-    "view": "front"
-   },
-   "bytes": 26356,
-   "sha256": "96f99926f3730502cb9adffd6ec7800cc088b876398cb1d3eb036073a4c02b79"
-  },
-  {
-   "path": "assets/references/w03/joint.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 3,
-    "experiment": 29,
-    "view": "joint"
-   },
-   "bytes": 23498,
-   "sha256": "5f9783219971d4af69564df1b3dc41fae608de6f651290402dada5e803887567"
-  },
-  {
-   "path": "assets/references/w03/side.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 3,
-    "experiment": 29,
-    "view": "side"
-   },
-   "bytes": 19052,
-   "sha256": "ebe472ad5f31a110652f2b160b6d274fb2b26faf273e9d55721ef3781fe289e9"
-  },
-  {
-   "path": "assets/references/w03/start.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 3,
-    "experiment": 29,
-    "view": "start"
-   },
-   "bytes": 26836,
-   "sha256": "2d56f521172927c75761ec41181066aa0efbb778bf95c92bfc09fe4e3095b35a"
-  },
-  {
-   "path": "assets/references/w03/top.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 3,
-    "experiment": 29,
-    "view": "top"
-   },
-   "bytes": 18608,
-   "sha256": "18717a3eb61a8a2648ff12075626b0f4cba226bf07f097c6295095c7ae5ce35a"
-  },
-  {
-   "path": "assets/references/w03/wide.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 3,
-    "experiment": 29,
-    "view": "wide"
-   },
-   "bytes": 21254,
-   "sha256": "3ca57726e66023e437fe9c41e001734d75d72cda0ddf25c9a11b736685b43957"
-  },
-  {
-   "path": "assets/references/w04/board.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    1920,
-    720
-   ],
-   "maps_to": {
-    "world": 4,
-    "experiment": 39,
-    "view": "board"
-   },
-   "bytes": 99588,
-   "sha256": "f391433a35702f3adfabfed8971241bc4cbde1f50a6f73515b0e1417d528f10a"
-  },
-  {
-   "path": "assets/references/w04/cutaway.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 4,
-    "experiment": 39,
-    "view": "cutaway"
-   },
-   "bytes": 14560,
-   "sha256": "4989aad081db195f0f70d40b79f8b935e6082e2e7b7ddbcce5c7d18ec96df225"
-  },
-  {
-   "path": "assets/references/w04/end.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 4,
-    "experiment": 39,
-    "view": "end"
-   },
-   "bytes": 22344,
-   "sha256": "03692ed725a37769f025a109e9a131fdf5ae99166e325170338e9ea902bcd94e"
-  },
-  {
-   "path": "assets/references/w04/front.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 4,
-    "experiment": 39,
-    "view": "front"
-   },
-   "bytes": 19544,
-   "sha256": "b3390dadbbb493d97a66192816443363ae7a52298b743592866b7d2d2964fa42"
-  },
-  {
-   "path": "assets/references/w04/joint.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 4,
-    "experiment": 39,
-    "view": "joint"
-   },
-   "bytes": 20096,
-   "sha256": "18e0b92ecc179dab17210cba861328e101573e475a392d6e2d5596aaa95a6033"
-  },
-  {
-   "path": "assets/references/w04/side.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 4,
-    "experiment": 39,
-    "view": "side"
-   },
-   "bytes": 16970,
-   "sha256": "bb94cc77d231aefb3d1d2620a5409eb2b963b5bbaaf77abd2cb3a5a5beda7303"
-  },
-  {
-   "path": "assets/references/w04/start.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 4,
-    "experiment": 39,
-    "view": "start"
-   },
-   "bytes": 22356,
-   "sha256": "240068dd8cba5dfcb8a5ee1b76d1f26cbf41f7f960c30dc61d49e7cb160eee19"
-  },
-  {
-   "path": "assets/references/w04/top.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 4,
-    "experiment": 39,
-    "view": "top"
-   },
-   "bytes": 11886,
-   "sha256": "b00fcf635a2f1662f24ff2d7bbb441e8371c0c9419c7d1a98df3aeea52df02f1"
-  },
-  {
-   "path": "assets/references/w04/wide.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 4,
-    "experiment": 39,
-    "view": "wide"
-   },
-   "bytes": 18990,
-   "sha256": "72f094882735794ed3a4d4b82ce036c40cec105c9ccc962004a75c9653366a3b"
-  },
-  {
-   "path": "assets/references/w05/board.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    1920,
-    720
-   ],
-   "maps_to": {
-    "world": 5,
-    "experiment": 47,
-    "view": "board"
-   },
-   "bytes": 82214,
-   "sha256": "07484b06895883d6e45172afd1a57d57f4849f416ac2cfab398f65cdc0f103fe"
-  },
-  {
-   "path": "assets/references/w05/cutaway.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 5,
-    "experiment": 47,
-    "view": "cutaway"
-   },
-   "bytes": 7626,
-   "sha256": "3b4329ee0cf9d2cb396544c7171d8203a3b924c8216901cf182c11028c3b0f0c"
-  },
-  {
-   "path": "assets/references/w05/end.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 5,
-    "experiment": 47,
-    "view": "end"
-   },
-   "bytes": 18376,
-   "sha256": "18a2ea8fd9dd3cf6f22e0adc6ca7082f7572e30592f16c270bc7eac34cca9c53"
-  },
-  {
-   "path": "assets/references/w05/front.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 5,
-    "experiment": 47,
-    "view": "front"
-   },
-   "bytes": 14368,
-   "sha256": "2f7b52dc115160e8cd5769508a4e5fd033a789cf2929f8e07b03ae58534ef0dd"
-  },
-  {
-   "path": "assets/references/w05/joint.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 5,
-    "experiment": 47,
-    "view": "joint"
-   },
-   "bytes": 16034,
-   "sha256": "d4a6f8b198727a6091fe652db00803c8d64ead03fa51c4045edc98bc44f30a1f"
-  },
-  {
-   "path": "assets/references/w05/side.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 5,
-    "experiment": 47,
-    "view": "side"
-   },
-   "bytes": 14588,
-   "sha256": "85e9ec050b00d4c36bc475f976f4dd9d97326a253010361ec7d2318122044520"
-  },
-  {
-   "path": "assets/references/w05/start.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 5,
-    "experiment": 47,
-    "view": "start"
-   },
-   "bytes": 17882,
-   "sha256": "573fed02f7cd468e98e58a9e7b08107422974fccd6f7ab5a1dba42f1fea6720f"
-  },
-  {
-   "path": "assets/references/w05/top.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 5,
-    "experiment": 47,
-    "view": "top"
-   },
-   "bytes": 12624,
-   "sha256": "653f2953c07e0a183617fe597b7f5c9b925da0bde2e5a9f52847f11e7712aa5e"
-  },
-  {
-   "path": "assets/references/w05/wide.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 5,
-    "experiment": 47,
-    "view": "wide"
-   },
-   "bytes": 18476,
-   "sha256": "192f7703e3757c3b6f8f5df04842e9cf6c6e0dfd40d8347e1e8fa6e129ea557f"
-  },
-  {
-   "path": "assets/references/w06/board.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    1920,
-    720
-   ],
-   "maps_to": {
-    "world": 6,
-    "experiment": 58,
-    "view": "board"
-   },
-   "bytes": 88330,
-   "sha256": "82e9afbf022bd75eabcd50083fdcb9a4fc1b855fc176d6f0bdfa4d15fffa637b"
-  },
-  {
-   "path": "assets/references/w06/cutaway.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 6,
-    "experiment": 58,
-    "view": "cutaway"
-   },
-   "bytes": 6728,
-   "sha256": "9c1b5f11e1bae57f20685a7db3bbc4167bc977a4c1bca03886db07cd2fe6152f"
-  },
-  {
-   "path": "assets/references/w06/end.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 6,
-    "experiment": 58,
-    "view": "end"
-   },
-   "bytes": 25272,
-   "sha256": "f2dfb498afb0e32a6c98d07061d0ce6b4a8be0d34288b5a15fdd7318aadb0dc4"
-  },
-  {
-   "path": "assets/references/w06/front.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 6,
-    "experiment": 58,
-    "view": "front"
-   },
-   "bytes": 16048,
-   "sha256": "2bd1e4cc1e76a68a3e7236bb89a06aa5288152ab91eb00649feec3f53a2df501"
-  },
-  {
-   "path": "assets/references/w06/joint.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 6,
-    "experiment": 58,
-    "view": "joint"
-   },
-   "bytes": 13946,
-   "sha256": "a5469f87e979997466549a693c036ad98b99b0dcc4e5ed511613ee2adefee19e"
-  },
-  {
-   "path": "assets/references/w06/side.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 6,
-    "experiment": 58,
-    "view": "side"
-   },
-   "bytes": 17854,
-   "sha256": "b4be6e4b2c5607c784cc3b2a64b7884ebfc0c1f78b01b827071ec52e2b3d723b"
-  },
-  {
-   "path": "assets/references/w06/start.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 6,
-    "experiment": 58,
-    "view": "start"
-   },
-   "bytes": 24714,
-   "sha256": "72e299618e0768bb9e6fcd0439c31276f96449988e713c0edc69157a2982e35c"
-  },
-  {
-   "path": "assets/references/w06/top.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 6,
-    "experiment": 58,
-    "view": "top"
-   },
-   "bytes": 14220,
-   "sha256": "b66c8d2f88386a347c5d1d88b66a419d81c8fe063fac07d3832774cc207175b7"
-  },
-  {
-   "path": "assets/references/w06/wide.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 6,
-    "experiment": 58,
-    "view": "wide"
-   },
-   "bytes": 21402,
-   "sha256": "dca14f36baf86a99b9b1cfc0f34f30a91beef38beca43c6c586a788b851acaf1"
-  },
-  {
-   "path": "assets/references/w07/board.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    1920,
-    720
-   ],
-   "maps_to": {
-    "world": 7,
-    "experiment": 64,
-    "view": "board"
-   },
-   "bytes": 31888,
-   "sha256": "f55148ad096a5f955a6ec3d40fa7df24d1eaddb88bfcd710b9e78c8ce0a7f5f3"
-  },
-  {
-   "path": "assets/references/w07/cutaway.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 7,
-    "experiment": 64,
-    "view": "cutaway"
-   },
-   "bytes": 4442,
-   "sha256": "05c4dada2883aa06476a0e95ab34096246c400173533b15f52e9ab26bb5b47c3"
-  },
-  {
-   "path": "assets/references/w07/end.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 7,
-    "experiment": 64,
-    "view": "end"
-   },
-   "bytes": 9000,
-   "sha256": "f3328450a931284ab9658cda6ba98fd42ef690dce8a639379bbe9c1c3a712411"
-  },
-  {
-   "path": "assets/references/w07/front.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 7,
-    "experiment": 64,
-    "view": "front"
-   },
-   "bytes": 4708,
-   "sha256": "d5e69d250cf2baf525ee00466e0362fe6c5615aecc6128740c9959a372d2e940"
-  },
-  {
-   "path": "assets/references/w07/joint.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 7,
-    "experiment": 64,
-    "view": "joint"
-   },
-   "bytes": 10162,
-   "sha256": "d8548acb1b0914653c2bd930b4a37fb63c15029d37064df6b1b0704f90befaf5"
-  },
-  {
-   "path": "assets/references/w07/side.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 7,
-    "experiment": 64,
-    "view": "side"
-   },
-   "bytes": 3310,
-   "sha256": "67bcdcf0e3604f286e5d442d10267c1976572af30fe9107b2c56a2947f05c6a8"
-  },
-  {
-   "path": "assets/references/w07/start.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 7,
-    "experiment": 64,
-    "view": "start"
-   },
-   "bytes": 9000,
-   "sha256": "f3328450a931284ab9658cda6ba98fd42ef690dce8a639379bbe9c1c3a712411"
-  },
-  {
-   "path": "assets/references/w07/top.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 7,
-    "experiment": 64,
-    "view": "top"
-   },
-   "bytes": 4144,
-   "sha256": "eeefea661b1eae49af9121d711c1d0f24bccf914ad3658f6fafe7e0f124ee0d0"
-  },
-  {
-   "path": "assets/references/w07/wide.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 7,
-    "experiment": 64,
-    "view": "wide"
-   },
-   "bytes": 4670,
-   "sha256": "972825f0132da545c005091b96dabc49961826e046e4a2b497bcf81587b8153a"
-  },
-  {
-   "path": "assets/references/w08/board.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    1920,
-    720
-   ],
-   "maps_to": {
-    "world": 8,
-    "experiment": 78,
-    "view": "board"
-   },
-   "bytes": 93722,
-   "sha256": "c01641667512a5ba7996e2691e4b4fb6845dd024f0f6e60019c841c763b42496"
-  },
-  {
-   "path": "assets/references/w08/cutaway.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 8,
-    "experiment": 78,
-    "view": "cutaway"
-   },
-   "bytes": 12376,
-   "sha256": "4dd307b74609e1378426550b89baefabd525d59b1d1e0707a8edb90472074dfd"
-  },
-  {
-   "path": "assets/references/w08/end.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 8,
-    "experiment": 78,
-    "view": "end"
-   },
-   "bytes": 23310,
-   "sha256": "8a568bb35d3c1f12c999eabd050bb40cc2900f5f21974b0100bcf344e7823aa2"
-  },
-  {
-   "path": "assets/references/w08/front.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 8,
-    "experiment": 78,
-    "view": "front"
-   },
-   "bytes": 12332,
-   "sha256": "f1cddac7a12599394236553893c5e6355035925d85037bd69df83d19c04848fb"
-  },
-  {
-   "path": "assets/references/w08/joint.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 8,
-    "experiment": 78,
-    "view": "joint"
-   },
-   "bytes": 23796,
-   "sha256": "8182f8553ac02207b4d32f6bc69778e76d50f93f0de9a5acc3be7b162db03c71"
-  },
-  {
-   "path": "assets/references/w08/side.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 8,
-    "experiment": 78,
-    "view": "side"
-   },
-   "bytes": 15060,
-   "sha256": "3541dbe8078e44987834e11ede4164fee6c9fecbf4c5ab31ad23da8273ba0780"
-  },
-  {
-   "path": "assets/references/w08/start.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 8,
-    "experiment": 78,
-    "view": "start"
-   },
-   "bytes": 23090,
-   "sha256": "0d8e3a2b95e0362727b25c912b302aec583698095fca074368e76d878a14c51d"
-  },
-  {
-   "path": "assets/references/w08/top.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 8,
-    "experiment": 78,
-    "view": "top"
-   },
-   "bytes": 12488,
-   "sha256": "784304ee58c1ef1ddf10a56dd061e502f6f0758f3645709104e59757022ab99a"
-  },
-  {
-   "path": "assets/references/w08/wide.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 8,
-    "experiment": 78,
-    "view": "wide"
-   },
-   "bytes": 14680,
-   "sha256": "302e6165e702b154b8629531c2c560781277dcbe5cd59e431f9f6c48b6bca467"
-  },
-  {
-   "path": "assets/references/w09/board.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    1920,
-    720
-   ],
-   "maps_to": {
-    "world": 9,
-    "experiment": 87,
-    "view": "board"
-   },
-   "bytes": 130326,
-   "sha256": "0d58c6e9542b9b5ed0d0130993f2c801645713c4c4e76569c213a33f8eaec2bd"
-  },
-  {
-   "path": "assets/references/w09/cutaway.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 9,
-    "experiment": 87,
-    "view": "cutaway"
-   },
-   "bytes": 13210,
-   "sha256": "6e5b5db15b484210354b68a1781ef5288bc721f0cd55b703f6fde053b281d2f6"
-  },
-  {
-   "path": "assets/references/w09/end.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 9,
-    "experiment": 87,
-    "view": "end"
-   },
-   "bytes": 32676,
-   "sha256": "a1450a8604c20e15792e8841d3a04b9cbe65b4fe6efbb260db37cfc89c70df23"
-  },
-  {
-   "path": "assets/references/w09/front.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 9,
-    "experiment": 87,
-    "view": "front"
-   },
-   "bytes": 20982,
-   "sha256": "35e9acd91bfac98212091c670fb344c0dfef38164096ae2b2df44a7b57d2ba26"
-  },
-  {
-   "path": "assets/references/w09/joint.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 9,
-    "experiment": 87,
-    "view": "joint"
-   },
-   "bytes": 26114,
-   "sha256": "9126006acce4b3e22ecbe5cf98d8d0f199b21c67ac8c9f6e038bf35582ac350d"
-  },
-  {
-   "path": "assets/references/w09/side.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 9,
-    "experiment": 87,
-    "view": "side"
-   },
-   "bytes": 22494,
-   "sha256": "bb025cb691c33dece6eb58c5ee2901483cd424009f3a1982664703c02a6f6cab"
-  },
-  {
-   "path": "assets/references/w09/start.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 9,
-    "experiment": 87,
-    "view": "start"
-   },
-   "bytes": 29436,
-   "sha256": "58e472131d5bc27857e4320fb56d77c2b2a5c6b25fce7ee8328004dc3913cc99"
-  },
-  {
-   "path": "assets/references/w09/top.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 9,
-    "experiment": 87,
-    "view": "top"
-   },
-   "bytes": 17052,
-   "sha256": "083e149a9e92cc24800b3651142e99181155ef95dec1cd0361cc1a2a09f57513"
-  },
-  {
-   "path": "assets/references/w09/wide.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 9,
-    "experiment": 87,
-    "view": "wide"
-   },
-   "bytes": 30728,
-   "sha256": "08e35c83ee21909dba19c158cd7ad531848128fc9f5a545d5318d4a86a639c67"
-  },
-  {
-   "path": "assets/references/w10/board.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    1920,
-    720
-   ],
-   "maps_to": {
-    "world": 10,
-    "experiment": 100,
-    "view": "board"
-   },
-   "bytes": 88026,
-   "sha256": "b41b9dba5f793d0a2f99ebc2564862ee13d7de37c31832efc9233b9195c6c708"
-  },
-  {
-   "path": "assets/references/w10/cutaway.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 10,
-    "experiment": 100,
-    "view": "cutaway"
-   },
-   "bytes": 12962,
-   "sha256": "25f5e37ff02ccfa0db7f9f1b39a07e8c929cf39327b847ed6c67bcc2ed15bb00"
-  },
-  {
-   "path": "assets/references/w10/end.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 10,
-    "experiment": 100,
-    "view": "end"
-   },
-   "bytes": 21882,
-   "sha256": "45755cd0a6d63b4f9bcb5a3ca7d72156c3bdf97f7a44f837d8df595fdf80eb61"
-  },
-  {
-   "path": "assets/references/w10/front.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 10,
-    "experiment": 100,
-    "view": "front"
-   },
-   "bytes": 18394,
-   "sha256": "06eb1f2757eafef310b7c82133b428ec8f6ba4e0b39d7ffe9b629d773308de39"
-  },
-  {
-   "path": "assets/references/w10/joint.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 10,
-    "experiment": 100,
-    "view": "joint"
-   },
-   "bytes": 19672,
-   "sha256": "8ba925981e979d16bf5170aac85baaa00c4fa0eb04dc7a976f6a1aacf7c1d0e7"
-  },
-  {
-   "path": "assets/references/w10/side.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 10,
-    "experiment": 100,
-    "view": "side"
-   },
-   "bytes": 19552,
-   "sha256": "3ec61dd78bc3548b98d4da9a60d869feedcfeafb29c434b9739d767f0e6147c3"
-  },
-  {
-   "path": "assets/references/w10/start.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 10,
-    "experiment": 100,
-    "view": "start"
-   },
-   "bytes": 21326,
-   "sha256": "c758e9f4fe5b2048d841ef82b49f6a57a7be81a26c646aa66c216f4245d46db8"
-  },
-  {
-   "path": "assets/references/w10/top.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 10,
-    "experiment": 100,
-    "view": "top"
-   },
-   "bytes": 14198,
-   "sha256": "815c1d55a42d598bc8dd63d2b61f0f9b2d5a8fb029e5862f8ef40acff8e6d30a"
-  },
-  {
-   "path": "assets/references/w10/wide.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    640,
-    480
-   ],
-   "maps_to": {
-    "world": 10,
-    "experiment": 100,
-    "view": "wide"
-   },
-   "bytes": 722,
-   "sha256": "dc6442c3a98d9daf3fefb48a2741132249e71dc3b9eb496e8eb4bf93d2ba339a"
-  },
-  {
-   "path": "static/pics/001.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 1
-   },
-   "bytes": 6756,
-   "sha256": "74391a24e050360eda64d13e9e1b78e365218c9b2fd057492eaf0cda2477f2d5"
-  },
-  {
-   "path": "static/pics/002.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 2
-   },
-   "bytes": 5244,
-   "sha256": "3f79a8fc2c646258bc99e42b452757800a6b3ce8094e6e9c404014adde7799dc"
-  },
-  {
-   "path": "static/pics/003.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 3
-   },
-   "bytes": 6566,
-   "sha256": "c64bfb170577fbadd2e7100cca00df6194d38cb9777a10ee629f6af44a821dae"
-  },
-  {
-   "path": "static/pics/004.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 4
-   },
-   "bytes": 6730,
-   "sha256": "53e1b71f584f19007b59b20917fd3a5581ef8f2a5648c860bee0fa43d97a95fb"
-  },
-  {
-   "path": "static/pics/005.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 5
-   },
-   "bytes": 6314,
-   "sha256": "c56543a860de98bae101dc99be3283428a6b8e5981f3132abe4c0ef29eef41a5"
-  },
-  {
-   "path": "static/pics/006.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 6
-   },
-   "bytes": 2398,
-   "sha256": "5561d8c25feb3a95e6b7657dfc4aca42e88bcf3c42d6cefad9e399fab781ac61"
-  },
-  {
-   "path": "static/pics/007.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 7
-   },
-   "bytes": 3312,
-   "sha256": "f34d2c9ad5d965c4d9d1eefff2e1db94fa0808f9bb7bc7f710705e97ede40d1e"
-  },
-  {
-   "path": "static/pics/008.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 8
-   },
-   "bytes": 4150,
-   "sha256": "0f3972763364c781cea438b9e2b3b1eaf09930a5da838c52a63c524012fe42e5"
-  },
-  {
-   "path": "static/pics/009.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 9
-   },
-   "bytes": 7110,
-   "sha256": "2ba693852369022fdb0131836c5b8b75030e87c7e85c3a15bd9063bbdd540f81"
-  },
-  {
-   "path": "static/pics/010.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 10
-   },
-   "bytes": 6270,
-   "sha256": "10d15af8235b21144fa8040ee5bdad0995414f79af016cba7e1419ac0f4fa190"
-  },
-  {
-   "path": "static/pics/011.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 11
-   },
-   "bytes": 5980,
-   "sha256": "aff0b5b0b36704ec5c0e75f5eb02c3290667ec65a459145ae7a5b60346111a04"
-  },
-  {
-   "path": "static/pics/012.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 12
-   },
-   "bytes": 4930,
-   "sha256": "69eca4549ce33ba2869f60e4c5674e1651d1a709208590c4a5cc0f9dd1a16555"
-  },
-  {
-   "path": "static/pics/013.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 13
-   },
-   "bytes": 5396,
-   "sha256": "d5abba2aa05d6eefb1e2d7282d3a9082c610e30648227c3cd84db42ddca708ee"
-  },
-  {
-   "path": "static/pics/014.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 14
-   },
-   "bytes": 3650,
-   "sha256": "fbfc30f2c0e9271abf82c214e1e6b9d6b2f54c79633ca8cba0100f1c86a1be19"
-  },
-  {
-   "path": "static/pics/015.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 15
-   },
-   "bytes": 6426,
-   "sha256": "25e56afc642870093c406ad7eb42ebf9d91db4f26c69c9f66206c9a2d7d54466"
-  },
-  {
-   "path": "static/pics/016.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 16
-   },
-   "bytes": 6202,
-   "sha256": "bf948fbd9d21ef6c3bb8ce744669a5f3146cf2994593d816612dbd59a473dc79"
-  },
-  {
-   "path": "static/pics/017.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 17
-   },
-   "bytes": 5422,
-   "sha256": "3e9311483726f8bedf58f39c65c7a33c51c905df5093ef7f5422696127714e31"
-  },
-  {
-   "path": "static/pics/018.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 18
-   },
-   "bytes": 3040,
-   "sha256": "18c48f8c47d0ef8e7d2c3484a8c0358577f04d3dcc1b540453607e95f8899fc4"
-  },
-  {
-   "path": "static/pics/019.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 19
-   },
-   "bytes": 5042,
-   "sha256": "7a0876113aa8b59e5bebdbad07db98806acc576ac11428b23361dc74a89b4bee"
-  },
-  {
-   "path": "static/pics/020.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 20
-   },
-   "bytes": 5388,
-   "sha256": "574c45fad98955932687ed8f807cb4fb9e14880f3775a454434a8de56716d355"
-  },
-  {
-   "path": "static/pics/021.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 21
-   },
-   "bytes": 4998,
-   "sha256": "3b1a081894ab19be31a86c2853eacd1f70b9de78d202fb44ec038dbee1fb00fa"
-  },
-  {
-   "path": "static/pics/022.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 22
-   },
-   "bytes": 6082,
-   "sha256": "42257b5bb4ec262264778e00894f28c210306596c598dad0e2fd7360750635d4"
-  },
-  {
-   "path": "static/pics/023.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 23
-   },
-   "bytes": 4400,
-   "sha256": "9cce5a95009b2e991ca81255a3909258d4c072656321d474ab4a778e7d085af1"
-  },
-  {
-   "path": "static/pics/024.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 24
-   },
-   "bytes": 4610,
-   "sha256": "8ceb741f845d262dceb9760676a70906ce5cbe30f956acbcb9a54746560a716f"
-  },
-  {
-   "path": "static/pics/025.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 25
-   },
-   "bytes": 4104,
-   "sha256": "80757ed9bfd8cb16536c7f000c8ec4bf98adc2c85e972ac145fd04b6fc6e5023"
-  },
-  {
-   "path": "static/pics/026.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 26
-   },
-   "bytes": 6390,
-   "sha256": "fb58a0cc6e6f6f0bcd6064120936d2fbc8ddee03a5815e41472cedfacef99176"
-  },
-  {
-   "path": "static/pics/027.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 27
-   },
-   "bytes": 5222,
-   "sha256": "1ccbb1e797951fba5c3933425e4782287b28cd7d544951d0b10a0508600fd223"
-  },
-  {
-   "path": "static/pics/028.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 28
-   },
-   "bytes": 4710,
-   "sha256": "cc107116f55a93c1af93eda1fa3676b84d24e0d2c6ed21315812ec99daac4d11"
-  },
-  {
-   "path": "static/pics/029.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 29
-   },
-   "bytes": 4576,
-   "sha256": "926de0cf6f69c080805f5760517f6d4f4d1fa90e418f9a1e5a4a720974b2fcab"
-  },
-  {
-   "path": "static/pics/030.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 30
-   },
-   "bytes": 5020,
-   "sha256": "c7b13e284c9a7a47e958a3a475942ea7107dc330737e26022f90122e5f786a48"
-  },
-  {
-   "path": "static/pics/031.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 31
-   },
-   "bytes": 5376,
-   "sha256": "dd617ed0d5d8c087b53c18fa9fd49eeecdbe83b3cdfcc30ca982c02f6a69a5c6"
-  },
-  {
-   "path": "static/pics/032.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 32
-   },
-   "bytes": 4136,
-   "sha256": "fe1e17e70299c424c25d6a9f26251ac01aad78e4f73e4fd3e5b76c46cf688bb9"
-  },
-  {
-   "path": "static/pics/033.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 33
-   },
-   "bytes": 4928,
-   "sha256": "0c474b9abbfdf5a30e53a51340f1942bbdc07fea6f525bc83ca973fbc445f990"
-  },
-  {
-   "path": "static/pics/034.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 34
-   },
-   "bytes": 4482,
-   "sha256": "4087d66097fd1a34ac567396f5b4625f6d467bff50192496605df288ebfe2c49"
-  },
-  {
-   "path": "static/pics/035.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 35
-   },
-   "bytes": 3614,
-   "sha256": "0ad58831dc69e9e59bc49a78677bb7cd7135ffccdde8304061dfe6b4e08c9bd3"
-  },
-  {
-   "path": "static/pics/036.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 36
-   },
-   "bytes": 4114,
-   "sha256": "99e0444029c557b301126d2a55b87e10d57a39bac41aeb5ce276fdc0872d550f"
-  },
-  {
-   "path": "static/pics/037.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 37
-   },
-   "bytes": 4644,
-   "sha256": "097b2d399b635df1f38b233cf1d69230ebb2b45c616cac9fcb2b48e7b637f06b"
-  },
-  {
-   "path": "static/pics/038.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 38
-   },
-   "bytes": 5192,
-   "sha256": "f84a050155c51e2527e8f48934f7d553f89b282f72d49a37c5e72cca0d935639"
-  },
-  {
-   "path": "static/pics/039.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 39
-   },
-   "bytes": 4520,
-   "sha256": "ee7bbf4117e06a718a8161ac9bfe12b4aa7125e18ba5c0da1650474d428153fd"
-  },
-  {
-   "path": "static/pics/040.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 40
-   },
-   "bytes": 5024,
-   "sha256": "07f9583a452c001234384b98bfbf9dea5e9057e307adc0f74177b1d0afcc0c7b"
-  },
-  {
-   "path": "static/pics/041.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 41
-   },
-   "bytes": 4566,
-   "sha256": "05911bbba376173b5d5d3d428ee18386809adbf1f84b9800c17bfe9688667942"
-  },
-  {
-   "path": "static/pics/042.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 42
-   },
-   "bytes": 4344,
-   "sha256": "b2ba8b73a3ad3646ad478e813c941448b99230a6c916fe5275d5b9c9620c4791"
-  },
-  {
-   "path": "static/pics/043.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 43
-   },
-   "bytes": 4878,
-   "sha256": "cba0cb8c46007ecde871e217b568c5daa8ded3cb553ff795a62e7c0ba5144ab1"
-  },
-  {
-   "path": "static/pics/044.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 44
-   },
-   "bytes": 4528,
-   "sha256": "b26b1aa157613753b733414452098569f100bdfa1b4ef8baaf9dbf9dfd15ee6b"
-  },
-  {
-   "path": "static/pics/045.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 45
-   },
-   "bytes": 4386,
-   "sha256": "d1f62a457d4222868914909efc4675261898e1c68eba2fa35da6d7cc8e2cde2d"
-  },
-  {
-   "path": "static/pics/046.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 46
-   },
-   "bytes": 3276,
-   "sha256": "91d555ec1d9c929e4acfa6a44a8d466d5c36182b043076eb60ae718a69a110c3"
-  },
-  {
-   "path": "static/pics/047.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 47
-   },
-   "bytes": 4062,
-   "sha256": "0e55d8709f252dca5ba3900a1ee01a53a6afbebc7ff2df5f713f233c09a921b9"
-  },
-  {
-   "path": "static/pics/048.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 48
-   },
-   "bytes": 5246,
-   "sha256": "ac123675fa38f07277f3d741bc79696025636a607c70ea839ec245b5e3923718"
-  },
-  {
-   "path": "static/pics/049.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 49
-   },
-   "bytes": 4606,
-   "sha256": "957501e9f34ff7035d01ff078c49154eacf2dae08b248436b5c6321ee3ff3808"
-  },
-  {
-   "path": "static/pics/050.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 50
-   },
-   "bytes": 7634,
-   "sha256": "e0022095b9e6ac7c2a036ca9741e6a6f5c5bed36fcc45679c07528fc043a676f"
-  },
-  {
-   "path": "static/pics/051.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 51
-   },
-   "bytes": 4942,
-   "sha256": "25473cfae6ff4905cb221caf31a14d8e39cb79b91d75fa27a7d43962928a4f04"
-  },
-  {
-   "path": "static/pics/052.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 52
-   },
-   "bytes": 5102,
-   "sha256": "48d4235eb800ec5f312697debeb53502d8d1c922fa3e004ee40be4de4db33630"
-  },
-  {
-   "path": "static/pics/053.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 53
-   },
-   "bytes": 4690,
-   "sha256": "88544b53d5e1e1e3224a92d0d00cc535506c36a3e2ee8ac95114f6ec5aa5f5df"
-  },
-  {
-   "path": "static/pics/054.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 54
-   },
-   "bytes": 3934,
-   "sha256": "22d0ad73ff2cff1bfe676e5cbfc9fe25b8fb234de51b26b6bb84f2e1f80f8f7a"
-  },
-  {
-   "path": "static/pics/055.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 55
-   },
-   "bytes": 4616,
-   "sha256": "dac8c466853e815f0442188e718b653396ec4cb2698edbbaa618746c10859580"
-  },
-  {
-   "path": "static/pics/056.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 56
-   },
-   "bytes": 4604,
-   "sha256": "ffa8a5fee35a0bceaa42330bddf6881dfff1a1d3e71447ee026b3b31c7ef0332"
-  },
-  {
-   "path": "static/pics/057.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 57
-   },
-   "bytes": 5362,
-   "sha256": "6aec33d105e4c90d56cb1b80f6c36de1ee1a8481d75fea48cdbd9363b348caa7"
-  },
-  {
-   "path": "static/pics/058.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 58
-   },
-   "bytes": 4324,
-   "sha256": "c344ab8af384a1f3240e522824ba68d998b21f588f08c12e38023e1da97135d8"
-  },
-  {
-   "path": "static/pics/059.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 59
-   },
-   "bytes": 4410,
-   "sha256": "2b79d576bf84a8c001dd7131de2eef7567757597c7f8cb776f53553488ae161f"
-  },
-  {
-   "path": "static/pics/060.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 60
-   },
-   "bytes": 4248,
-   "sha256": "2a3363ce360523eda2c37d9e4fc82309c4cf3b3b47aa4e4a26c3e5cd7bb19a96"
-  },
-  {
-   "path": "static/pics/061.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 61
-   },
-   "bytes": 3164,
-   "sha256": "114f54df0186756e91223405fe55068dbf41071b16575e1a67c071b30066c923"
-  },
-  {
-   "path": "static/pics/062.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 62
-   },
-   "bytes": 2770,
-   "sha256": "aeb9923f2261f214ae5a14ed3ced8267b44b3a19746a8d1b9ca4710661f51d49"
-  },
-  {
-   "path": "static/pics/063.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 63
-   },
-   "bytes": 3108,
-   "sha256": "9d55d85f8e2971c6f63ad2739a52bb720eec48f1431493813dbcb2dd5beeedb2"
-  },
-  {
-   "path": "static/pics/064.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 64
-   },
-   "bytes": 2042,
-   "sha256": "2abca2a17758342c77e9976ec5132626110f3ea483403660f8fce3fc16f538f0"
-  },
-  {
-   "path": "static/pics/065.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 65
-   },
-   "bytes": 1200,
-   "sha256": "2080704e90dd96a3df0852dd18246aff4715c9bbae4ed5b65b04419d2c346e8d"
-  },
-  {
-   "path": "static/pics/066.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 66
-   },
-   "bytes": 2252,
-   "sha256": "d3c87ccebd17116b5bbff6962b7eaba1b5554f49967585f53a7cfecbe9eb2024"
-  },
-  {
-   "path": "static/pics/067.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 67
-   },
-   "bytes": 2270,
-   "sha256": "d27bb48b023906be9f39ad90f8f5bbb6693c8ac69b7749ef639ab69998a21ec8"
-  },
-  {
-   "path": "static/pics/068.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 68
-   },
-   "bytes": 2072,
-   "sha256": "ee1dc51fa1ea260dc9f338f7f03a4871f8d800a19d244fec1c26788cfafb2895"
-  },
-  {
-   "path": "static/pics/069.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 69
-   },
-   "bytes": 1620,
-   "sha256": "e76aef3bd2217bf7a51ca6c785be87cdf0c70bf3b5354d4ded282697ea94598c"
-  },
-  {
-   "path": "static/pics/070.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 70
-   },
-   "bytes": 2054,
-   "sha256": "d3cbee35f99270d0bf3abd3f88e356afa20c4fb3cf4cacc59827f5ae9d1a347f"
-  },
-  {
-   "path": "static/pics/071.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 71
-   },
-   "bytes": 4870,
-   "sha256": "98de02174f9ae432a96f82808fb5ad79ea072a808b9f9bc41b5498be61bbd5b6"
-  },
-  {
-   "path": "static/pics/072.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 72
-   },
-   "bytes": 4938,
-   "sha256": "068cc75213ea7f1b49bff88e9261bc45da85af61626d46e96bb7fe0b9066a238"
-  },
-  {
-   "path": "static/pics/073.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 73
-   },
-   "bytes": 5292,
-   "sha256": "6f7a5fd66467dfe0240939cda522d67e93f4bce6a3962366add26f3b82e30564"
-  },
-  {
-   "path": "static/pics/074.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 74
-   },
-   "bytes": 4736,
-   "sha256": "71e3ca50af62a19aa6af5cbc5aaa4863fb99c8e6369647794abb9fb9734e4e16"
-  },
-  {
-   "path": "static/pics/075.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 75
-   },
-   "bytes": 4804,
-   "sha256": "b9d56d4713ad035c92bdd04c475d9d28667404f4424385f858edbf3ffef17f8a"
-  },
-  {
-   "path": "static/pics/076.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 76
-   },
-   "bytes": 4834,
-   "sha256": "c5754d45c2eb0d27dcaa1fb27cca1c83eb5d5da2e9dd8230903bfa174f785305"
-  },
-  {
-   "path": "static/pics/077.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 77
-   },
-   "bytes": 3812,
-   "sha256": "700a065c323586bd9cdcbc0050ccd3c93f7fac82e312315d452ed2cee054738a"
-  },
-  {
-   "path": "static/pics/078.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 78
-   },
-   "bytes": 5034,
-   "sha256": "6c97dc7639b678b8727edf106e3e145cec71e1f661a137d49127ac88412cf488"
-  },
-  {
-   "path": "static/pics/079.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 79
-   },
-   "bytes": 4554,
-   "sha256": "92628c61bdae756256cf93b2bfcc6edb2d66b76e2b0e4fca637366d7f1978567"
-  },
-  {
-   "path": "static/pics/080.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 80
-   },
-   "bytes": 5184,
-   "sha256": "10cc1e3dd2d8b1da348ecb0fa836eed9985d4ce3bb2fdf9b2df28d0ff7764794"
-  },
-  {
-   "path": "static/pics/081.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 81
-   },
-   "bytes": 7022,
-   "sha256": "c9b3a1fa6589147c09267001c00ba0ee82b4598186dd5da368f6a1975bdeb227"
-  },
-  {
-   "path": "static/pics/082.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 82
-   },
-   "bytes": 8940,
-   "sha256": "3fa3a224a6da6a17412b6adac181a7883bb060be5a3bf4539f73dab4bb9d686a"
-  },
-  {
-   "path": "static/pics/083.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 83
-   },
-   "bytes": 8086,
-   "sha256": "59d056830d3ed9af92f93c23b9ced09d903a1624dfc9b5082c744865786f034f"
-  },
-  {
-   "path": "static/pics/084.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 84
-   },
-   "bytes": 8122,
-   "sha256": "2b599017d1b1792c19736b466d0f7eef353a934ec037000b4e136da98ae39d33"
-  },
-  {
-   "path": "static/pics/085.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 85
-   },
-   "bytes": 7140,
-   "sha256": "9832e8fbd39ea1049080bd8c2b94920edf38bed53c655729e843d06298bb9d50"
-  },
-  {
-   "path": "static/pics/086.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 86
-   },
-   "bytes": 7492,
-   "sha256": "ae4a830261aab6fd241f101b6f422f0e8af34791b00274b547146d1096b806b6"
-  },
-  {
-   "path": "static/pics/087.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 87
-   },
-   "bytes": 7340,
-   "sha256": "643917556862d97d4a9b471852fb3ba06f04d1d2a1be8da34917163f1fb2f3e0"
-  },
-  {
-   "path": "static/pics/088.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 88
-   },
-   "bytes": 7212,
-   "sha256": "c993d5905503455d607afea6126f6e02f7b8d87cf7f449b3b70d4a0c145e5a04"
-  },
-  {
-   "path": "static/pics/089.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 89
-   },
-   "bytes": 7454,
-   "sha256": "09f8494937eed5f60b7e716fed2a70b81654b1aedb6b39f0bc1c1ce0e7e7406e"
-  },
-  {
-   "path": "static/pics/090.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 90
-   },
-   "bytes": 7350,
-   "sha256": "0241926152053d8a8c2062f9b37da074a28362dbd3b19053971ec169a7079f3d"
-  },
-  {
-   "path": "static/pics/091.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 91
-   },
-   "bytes": 4060,
-   "sha256": "b12b658a5c2bd13cb8cded44f32282a0ad002ceb2034aac889a13266fc871013"
-  },
-  {
-   "path": "static/pics/092.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 92
-   },
-   "bytes": 3796,
-   "sha256": "0454b5798c3805a109064160cd79a10cfafe392ed5263143ed837104425d4362"
-  },
-  {
-   "path": "static/pics/093.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 93
-   },
-   "bytes": 2984,
-   "sha256": "bb350dc6d0dfd55de09a4b0f9a8d3616b252afeb845abf630eb64e67aa8b01fa"
-  },
-  {
-   "path": "static/pics/094.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 94
-   },
-   "bytes": 4056,
-   "sha256": "90100e32ed01d02525160e2bc53c3a87cbe6bdb787aed240af3d0eb3f556b749"
-  },
-  {
-   "path": "static/pics/095.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 95
-   },
-   "bytes": 4312,
-   "sha256": "ba6c93eca5b4363202de0a61a0ba1a6f20e725fd49d220d4de44b0c8146cf583"
-  },
-  {
-   "path": "static/pics/096.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 96
-   },
-   "bytes": 4156,
-   "sha256": "9b6e63e176e14708c99c7e35ec401540b0ed21e741de5a9b844a124240c2bd21"
-  },
-  {
-   "path": "static/pics/097.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 97
-   },
-   "bytes": 4628,
-   "sha256": "0b1b1e9331f3584b20afca3b947bd85942d9146b4aea929078b8afc1038c3322"
-  },
-  {
-   "path": "static/pics/098.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 98
-   },
-   "bytes": 4250,
-   "sha256": "f90b5136755560b0b498d70a16e5357cbc43c2435cccad4086c45efa72e23322"
-  },
-  {
-   "path": "static/pics/099.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 99
-   },
-   "bytes": 3750,
-   "sha256": "c8988f4e64c279e2b7f3947ad8ac09d39b99f16de558010a38881fdb9d35e2b2"
-  },
-  {
-   "path": "static/pics/100.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    224,
-    224
-   ],
-   "maps_to": {
-    "experiment": 100
-   },
-   "bytes": 4248,
-   "sha256": "a726574aa356be040702ccba6ff38d886aa5ea509fe45e3821a51d318c551e8b"
-  },
-  {
-   "path": "static/pics/atlas.webp",
-   "source": "rendered from this project’s own meshes (tools/refs.mjs, tools/pics.mjs)",
-   "credit": "render, not concept art and not a photograph",
-   "rights": "original work made for this project",
-   "dimensions": [
-    2048,
-    2048
-   ],
-   "maps_to": {
-    "experiments": "1-100, ten by ten, 204 px each"
-   },
-   "bytes": 425890,
-   "sha256": "cdbabf1f630f5791b41a26b1a39a42f7cad1b526b347df462816cb619fe4758b"
+   "name": "Pillow",
+   "licence": "MIT-CMU",
+   "use": "build tool for icons and pictures, not shipped"
   }
  ],
- "models": [
+ "images": [
+  {
+   "file": "static/pics/001.webp",
+   "bytes": 7914,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/002.webp",
+   "bytes": 5892,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/003.webp",
+   "bytes": 8952,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/004.webp",
+   "bytes": 10216,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/005.webp",
+   "bytes": 9814,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/006.webp",
+   "bytes": 3440,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/007.webp",
+   "bytes": 6370,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/008.webp",
+   "bytes": 7330,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/009.webp",
+   "bytes": 11032,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/010.webp",
+   "bytes": 7944,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/011.webp",
+   "bytes": 11568,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/012.webp",
+   "bytes": 8598,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/013.webp",
+   "bytes": 11958,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/014.webp",
+   "bytes": 9216,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/015.webp",
+   "bytes": 10290,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/016.webp",
+   "bytes": 10584,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/017.webp",
+   "bytes": 11676,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/018.webp",
+   "bytes": 5246,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/019.webp",
+   "bytes": 10616,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/020.webp",
+   "bytes": 9490,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/021.webp",
+   "bytes": 11102,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/022.webp",
+   "bytes": 8882,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/023.webp",
+   "bytes": 7418,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/024.webp",
+   "bytes": 7152,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/025.webp",
+   "bytes": 7166,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/026.webp",
+   "bytes": 8956,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/027.webp",
+   "bytes": 8918,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/028.webp",
+   "bytes": 9544,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/029.webp",
+   "bytes": 9842,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/030.webp",
+   "bytes": 8690,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/031.webp",
+   "bytes": 7224,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/032.webp",
+   "bytes": 5278,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/033.webp",
+   "bytes": 6968,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/034.webp",
+   "bytes": 7158,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/035.webp",
+   "bytes": 4406,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/036.webp",
+   "bytes": 6374,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/037.webp",
+   "bytes": 6582,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/038.webp",
+   "bytes": 5836,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/039.webp",
+   "bytes": 7652,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/040.webp",
+   "bytes": 6624,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/041.webp",
+   "bytes": 8152,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/042.webp",
+   "bytes": 9580,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/043.webp",
+   "bytes": 8270,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/044.webp",
+   "bytes": 8416,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/045.webp",
+   "bytes": 9666,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/046.webp",
+   "bytes": 6610,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/047.webp",
+   "bytes": 8696,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/048.webp",
+   "bytes": 8846,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/049.webp",
+   "bytes": 8002,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/050.webp",
+   "bytes": 14538,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/051.webp",
+   "bytes": 10336,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/052.webp",
+   "bytes": 11316,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/053.webp",
+   "bytes": 10954,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/054.webp",
+   "bytes": 10948,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/055.webp",
+   "bytes": 10870,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/056.webp",
+   "bytes": 10144,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/057.webp",
+   "bytes": 11568,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/058.webp",
+   "bytes": 11492,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/059.webp",
+   "bytes": 9692,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/060.webp",
+   "bytes": 9522,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/061.webp",
+   "bytes": 4974,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/062.webp",
+   "bytes": 3856,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/063.webp",
+   "bytes": 5168,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/064.webp",
+   "bytes": 6110,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/065.webp",
+   "bytes": 3710,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/066.webp",
+   "bytes": 4560,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/067.webp",
+   "bytes": 7422,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/068.webp",
+   "bytes": 5508,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/069.webp",
+   "bytes": 4438,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/070.webp",
+   "bytes": 6232,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/071.webp",
+   "bytes": 10502,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/072.webp",
+   "bytes": 10488,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/073.webp",
+   "bytes": 10888,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/074.webp",
+   "bytes": 10250,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/075.webp",
+   "bytes": 10306,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/076.webp",
+   "bytes": 10158,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/077.webp",
+   "bytes": 10474,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/078.webp",
+   "bytes": 11676,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/079.webp",
+   "bytes": 10440,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/080.webp",
+   "bytes": 11406,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/081.webp",
+   "bytes": 9528,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/082.webp",
+   "bytes": 13612,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/083.webp",
+   "bytes": 10006,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/084.webp",
+   "bytes": 11412,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/085.webp",
+   "bytes": 10212,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/086.webp",
+   "bytes": 8656,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/087.webp",
+   "bytes": 9730,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/088.webp",
+   "bytes": 10642,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/089.webp",
+   "bytes": 10382,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/090.webp",
+   "bytes": 10334,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/091.webp",
+   "bytes": 8812,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/092.webp",
+   "bytes": 8124,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/093.webp",
+   "bytes": 6626,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/094.webp",
+   "bytes": 8752,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/095.webp",
+   "bytes": 9138,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/096.webp",
+   "bytes": 8308,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/097.webp",
+   "bytes": 9154,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/098.webp",
+   "bytes": 9018,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/099.webp",
+   "bytes": 8522,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/100.webp",
+   "bytes": 7890,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "static/pics/atlas.webp",
+   "bytes": 478830,
+   "made": "rendered from this project’s own apparatus by tools/pics.mjs",
+   "rights": "original work of this project"
+  }
+ ],
+ "icons": [
+  {
+   "file": "icon-192.png",
+   "made": "drawn by tools/build.py",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "icon-512.png",
+   "made": "drawn by tools/build.py",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "icon-mask-512.png",
+   "made": "drawn by tools/build.py",
+   "rights": "original work of this project"
+  },
+  {
+   "file": "apple-touch-icon.png",
+   "made": "drawn by tools/build.py",
+   "rights": "original work of this project"
+  }
+ ],
+ "apparatus": [
   {
    "id": 1,
    "title": "Twin drop",
+   "room": "Motion gallery",
    "model": "src/cases/m01.js",
-   "apparatus": "src/worlds/r01.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Brass ball mass": "0.5 to 20 kg",
-    "Air density": "0 to 1.3 kg/m³",
-    "Drop clearance": "1 to 4.905 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Uniform g = 9.81 m/s². With air added, drag is the simplified quadratic law with Cd = 0.47 and a 0.10 m radius."
+   "geometry": "src/worlds/r01.js",
+   "rights": "original work of this project"
   },
   {
    "id": 2,
    "title": "Moon jump",
+   "room": "Motion gallery",
    "model": "src/cases/m01.js",
-   "apparatus": "src/worlds/r01.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Gravity": "1 to 25 m/s²",
-    "Take-off speed": "1 to 4 m/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The body is treated as one point. A real space suit would lower the take-off speed."
+   "geometry": "src/worlds/r01.js",
+   "rights": "original work of this project"
   },
   {
    "id": 3,
    "title": "Speed gates",
+   "room": "Motion gallery",
    "model": "src/cases/m01.js",
-   "apparatus": "src/worlds/r01.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Rover speed": "0.5 to 10 m/s",
-    "Gate spacing": "4 to 12 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The rover is already at full speed before gate 1. Rolling resistance is ignored."
+   "geometry": "src/worlds/r01.js",
+   "rights": "original work of this project"
   },
   {
    "id": 4,
    "title": "Turbo rail",
+   "room": "Motion gallery",
    "model": "src/cases/m01.js",
-   "apparatus": "src/worlds/r01.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Acceleration": "0.2 to 3 m/s²",
-    "Run time": "1 to 4 s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Starts from rest with no friction or air resistance."
+   "geometry": "src/worlds/r01.js",
+   "rights": "original work of this project"
   },
   {
    "id": 5,
    "title": "Brake trail",
+   "room": "Motion gallery",
    "model": "src/cases/m01.js",
-   "apparatus": "src/worlds/r01.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Starting speed": "1 to 8 m/s",
-    "Braking": "2 to 6 m/s²",
-    "Reaction delay": "0 to 1.5 s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Steady braking on a level track. The benchmark uses zero reaction delay."
+   "geometry": "src/worlds/r01.js",
+   "rights": "original work of this project"
   },
   {
    "id": 6,
    "title": "River ferry",
+   "room": "Motion gallery",
    "model": "src/cases/m01.js",
-   "apparatus": "src/worlds/r01.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Current": "0 to 3 m/s",
-    "Boat speed in water": "1 to 4 m/s",
-    "Watch from": "Dock / Drifting ferry deck"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Same current everywhere in a 20 m canal, and the bow always points straight across."
+   "geometry": "src/worlds/r01.js",
+   "rights": "original work of this project"
   },
   {
    "id": 7,
    "title": "Table roll",
+   "room": "Motion gallery",
    "model": "src/cases/m01.js",
-   "apparatus": "src/worlds/r01.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Roll speed": "0.5 to 5 m/s",
-    "Ledge height": "0.5 to 1.22625 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The bead leaves the edge moving exactly level. Spin and drag are ignored."
+   "geometry": "src/worlds/r01.js",
+   "rights": "original work of this project"
   },
   {
    "id": 8,
    "title": "Basket arc",
+   "room": "Motion gallery",
    "model": "src/cases/m01.js",
-   "apparatus": "src/worlds/r01.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Throw angle": "5 to 85 °",
-    "Throw speed": "4 to 10 m/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The hoop is at the height of release and there is no air drag."
+   "geometry": "src/worlds/r01.js",
+   "rights": "original work of this project"
   },
   {
    "id": 9,
    "title": "Passing train",
+   "room": "Motion gallery",
    "model": "src/cases/m01.js",
-   "apparatus": "src/worlds/r01.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Chaser speed": "6 to 20 m/s",
-    "Head start": "10 to 30 m",
-    "Train speed": "2 to 5.5 m/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Both speeds are constant. The two vehicles run on separate tracks."
+   "geometry": "src/worlds/r01.js",
+   "rights": "original work of this project"
   },
   {
    "id": 10,
    "title": "Carousel speed",
+   "room": "Motion gallery",
    "model": "src/cases/m01.js",
-   "apparatus": "src/worlds/r01.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Distance from centre": "0.5 to 3.5 m",
-    "Turning rate": "0.5 to 3 rad/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The platform is rigid and already turning steadily."
+   "geometry": "src/worlds/r01.js",
+   "rights": "original work of this project"
   },
   {
    "id": 11,
    "title": "Cargo sled",
+   "room": "Force workshop",
    "model": "src/cases/m02.js",
-   "apparatus": "src/worlds/r02.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Loaded sled mass": "1 to 12 kg",
-    "Pull": "2 to 20 N",
-    "Runner friction": "0 to 0.1"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The rope pulls exactly level and the runners have no friction unless you add some."
+   "geometry": "src/worlds/r02.js",
+   "rights": "original work of this project"
   },
   {
    "id": 12,
    "title": "Tug arena",
+   "room": "Force workshop",
    "model": "src/cases/m02.js",
-   "apparatus": "src/worlds/r02.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Right pull": "0 to 20 N",
-    "Left pull": "0 to 20 N"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Rope mass is lumped with the ribbon and stretch is ignored."
+   "geometry": "src/worlds/r02.js",
+   "rights": "original work of this project"
   },
   {
    "id": 13,
    "title": "Grip test",
+   "room": "Force workshop",
    "model": "src/cases/m02.js",
-   "apparatus": "src/worlds/r02.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Kinetic friction coefficient": "0.05 to 0.9",
-    "Normal load": "5 to 40 N"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The coefficient is taken as constant. Real surfaces vary with speed, heat and dirt."
+   "geometry": "src/worlds/r02.js",
+   "rights": "original work of this project"
   },
   {
    "id": 14,
    "title": "Tilt track",
+   "room": "Force workshop",
    "model": "src/cases/m02.js",
-   "apparatus": "src/worlds/r02.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Slope": "0 to 60 °",
-    "Cart mass": "0.5 to 5 kg"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "No friction, and the wheels are light enough to ignore their spin."
+   "geometry": "src/worlds/r02.js",
+   "rights": "original work of this project"
   },
   {
    "id": 15,
    "title": "Spring scale",
+   "room": "Force workshop",
    "model": "src/cases/m02.js",
-   "apparatus": "src/worlds/r02.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Extension": "0 to 0.16 m",
-    "Spring stiffness": "20 to 100 N/m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Valid only below the elastic limit. Past it a real spring stays bent."
+   "geometry": "src/worlds/r02.js",
+   "rights": "original work of this project"
   },
   {
    "id": 16,
    "title": "Lift scale",
+   "room": "Force workshop",
    "model": "src/cases/m02.js",
-   "apparatus": "src/worlds/r02.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Upward acceleration": "-9 to 6 m/s²",
-    "Parcel mass": "5 to 40 kg"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The floor is rigid, so the scale answers at once."
+   "geometry": "src/worlds/r02.js",
+   "rights": "original work of this project"
   },
   {
    "id": 17,
    "title": "Static limit",
+   "room": "Force workshop",
    "model": "src/cases/m02.js",
-   "apparatus": "src/worlds/r02.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Static friction coefficient": "0.1 to 1",
-    "Normal load": "20 to 80 N"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Afterwards the lower sliding friction applies. This run stops at the first slip."
+   "geometry": "src/worlds/r02.js",
+   "rights": "original work of this project"
   },
   {
    "id": 18,
    "title": "Bend tester",
+   "room": "Force workshop",
    "model": "src/cases/m02.js",
-   "apparatus": "src/worlds/r02.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Buggy speed": "1 to 8 m/s",
-    "Bend radius": "2 to 6 m",
-    "Buggy mass": "1 to 6 kg"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Level bend at constant speed. The tyres are assumed to grip well enough."
+   "geometry": "src/worlds/r02.js",
+   "rights": "original work of this project"
   },
   {
    "id": 19,
    "title": "Wind tunnel",
+   "room": "Force workshop",
    "model": "src/cases/m02.js",
-   "apparatus": "src/worlds/r02.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Wind speed": "1 to 15 m/s",
-    "Frontal area": "0.1 to 1 m²",
-    "Drag coefficient": "0.1 to 1.5"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Air density 1.2 kg/m³ and one constant Cd. A real Cd shifts with speed."
+   "geometry": "src/worlds/r02.js",
+   "rights": "original work of this project"
   },
   {
    "id": 20,
    "title": "Counterweights",
+   "room": "Force workshop",
    "model": "src/cases/m02.js",
-   "apparatus": "src/worlds/r02.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Heavier mass": "1.1 to 8 kg",
-    "Lighter mass": "0.5 to 1 kg"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Light, frictionless pulley and a cord that does not stretch."
+   "geometry": "src/worlds/r02.js",
+   "rights": "original work of this project"
   },
   {
    "id": 21,
    "title": "Coaster canyon",
+   "room": "Energy park",
    "model": "src/cases/m03.js",
-   "apparatus": "src/worlds/r03.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Drop height": "3 to 25 m",
-    "Push at the start": "0 to 8 m/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "No friction or air drag. Wheels are light."
+   "geometry": "src/worlds/r03.js",
+   "rights": "original work of this project"
   },
   {
    "id": 22,
    "title": "Tower crane",
+   "room": "Energy park",
    "model": "src/cases/m03.js",
-   "apparatus": "src/worlds/r03.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Lift height": "0.5 to 8 m",
-    "Load mass": "0.5 to 5 kg"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Uniform g and no losses in the crane."
+   "geometry": "src/worlds/r03.js",
+   "rights": "original work of this project"
   },
   {
    "id": 23,
    "title": "Flyby gate",
+   "room": "Energy park",
    "model": "src/cases/m03.js",
-   "apparatus": "src/worlds/r03.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Glider speed": "0.5 to 8 m/s",
-    "Glider mass": "1 to 10 kg"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Speeds far below the speed of light, no rotation."
+   "geometry": "src/worlds/r03.js",
+   "rights": "original work of this project"
   },
   {
    "id": 24,
    "title": "Elastic vault",
+   "room": "Energy park",
    "model": "src/cases/m03.js",
-   "apparatus": "src/worlds/r03.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Compression": "0.02 to 0.4 m",
-    "Spring stiffness": "50 to 400 N/m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "An ideal spring that never closes up or bends."
+   "geometry": "src/worlds/r03.js",
+   "rights": "original work of this project"
   },
   {
    "id": 25,
    "title": "Angled haul",
+   "room": "Energy park",
    "model": "src/cases/m03.js",
-   "apparatus": "src/worlds/r03.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Handle angle": "0 to 85 °",
-    "Pull": "2 to 20 N",
-    "Distance": "1 to 5 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Steady pull on a level floor. The crate stays on the ground."
+   "geometry": "src/worlds/r03.js",
+   "rights": "original work of this project"
   },
   {
    "id": 26,
    "title": "Power race",
+   "room": "Energy park",
    "model": "src/cases/m03.js",
-   "apparatus": "src/worlds/r03.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Lifting time": "2 to 20 s",
-    "Energy needed": "200 to 1000 J"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Counts only the useful output. Motor losses are left out."
+   "geometry": "src/worlds/r03.js",
+   "rights": "original work of this project"
   },
   {
    "id": 27,
    "title": "Generator losses",
+   "room": "Energy park",
    "model": "src/cases/m03.js",
-   "apparatus": "src/worlds/r03.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Efficiency": "0.1 to 1",
-    "Energy put in": "100 to 1000 J"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Efficiency is a fixed number here. In a real machine it depends on the load."
+   "geometry": "src/worlds/r03.js",
+   "rights": "original work of this project"
   },
   {
    "id": 28,
    "title": "Friction heater",
+   "room": "Energy park",
    "model": "src/cases/m03.js",
-   "apparatus": "src/worlds/r03.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Sliding distance": "0.5 to 10 m",
-    "Friction": "1 to 10 N"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "All of the heat is counted, whichever surface it ends up in."
+   "geometry": "src/worlds/r03.js",
+   "rights": "original work of this project"
   },
   {
    "id": 29,
    "title": "Loop summit",
+   "room": "Energy park",
    "model": "src/cases/m03.js",
-   "apparatus": "src/worlds/r03.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Loop radius": "1 to 6 m",
-    "Start height ÷ radius": "0.5 to 4"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A sliding point without friction. When contact is lost you see true free flight."
+   "geometry": "src/worlds/r03.js",
+   "rights": "original work of this project"
   },
   {
    "id": 30,
    "title": "Battery runway",
+   "room": "Energy park",
    "model": "src/cases/m03.js",
-   "apparatus": "src/worlds/r03.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Load power": "5 to 60 W",
-    "Full battery": "20 to 100 Wh"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Every watt-hour is usable. A real battery gives less in the cold or at high power."
+   "geometry": "src/worlds/r03.js",
+   "rights": "original work of this project"
   },
   {
    "id": 31,
    "title": "Docking cars",
+   "room": "Collision and rotation",
    "model": "src/cases/m04.js",
-   "apparatus": "src/worlds/r04.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Incoming speed": "0.5 to 8 m/s",
-    "Waiting cart mass": "1 to 8 kg"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Air track without friction. The latch closes at once."
+   "geometry": "src/worlds/r04.js",
+   "rights": "original work of this project"
   },
   {
    "id": 32,
    "title": "Elastic swap",
+   "room": "Collision and rotation",
    "model": "src/cases/m04.js",
-   "apparatus": "src/worlds/r04.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Target mass": "0.5 to 8 kg",
-    "Striker speed": "1 to 5 m/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A head-on hit with no friction, no spin and no energy lost."
+   "geometry": "src/worlds/r04.js",
+   "rights": "original work of this project"
   },
   {
    "id": 33,
    "title": "Bounce tower",
+   "room": "Collision and rotation",
    "model": "src/cases/m04.js",
-   "apparatus": "src/worlds/r04.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Bounciness (restitution)": "0.2 to 1",
-    "Drop height": "1 to 4 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "One bounce, no spin, no air drag. e is treated as constant."
+   "geometry": "src/worlds/r04.js",
+   "rights": "original work of this project"
   },
   {
    "id": 34,
    "title": "Cushion landing",
+   "room": "Collision and rotation",
    "model": "src/cases/m04.js",
-   "apparatus": "src/worlds/r04.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Stopping time": "0.05 to 1 s",
-    "Impulse to absorb": "4 to 20 N·s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A smooth model pulse. A real bag has its own shape."
+   "geometry": "src/worlds/r04.js",
+   "rights": "original work of this project"
   },
   {
    "id": 35,
    "title": "Skater pair",
+   "room": "Collision and rotation",
    "model": "src/cases/m04.js",
-   "apparatus": "src/worlds/r04.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Other skater mass": "1 to 6 kg",
-    "Push (momentum of first)": "2 to 10 kg·m/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Ice without friction. The push is over quickly."
+   "geometry": "src/worlds/r04.js",
+   "rights": "original work of this project"
   },
   {
    "id": 36,
    "title": "Balance beam",
+   "room": "Collision and rotation",
    "model": "src/cases/m04.js",
-   "apparatus": "src/worlds/r04.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Opposite arm": "0.5 to 3 m",
-    "Known force": "2 to 10 N",
-    "Its arm": "1 to 3 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A stiff, even beam. Both forces pull straight down."
+   "geometry": "src/worlds/r04.js",
+   "rights": "original work of this project"
   },
   {
    "id": 37,
    "title": "Door torque",
+   "room": "Collision and rotation",
    "model": "src/cases/m04.js",
-   "apparatus": "src/worlds/r04.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Distance from hinge": "0.05 to 1 m",
-    "Push": "2 to 30 N",
-    "Push angle to the door": "10 to 90 °"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The hinge is frictionless and the door swings as one solid piece."
+   "geometry": "src/worlds/r04.js",
+   "rights": "original work of this project"
   },
   {
    "id": 38,
    "title": "Spin chair",
+   "room": "Collision and rotation",
    "model": "src/cases/m04.js",
-   "apparatus": "src/worlds/r04.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Rotational inertia": "1.5 to 8 kg·m²",
-    "Angular momentum": "4 to 16 kg·m²/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The bearing has no friction. The person and weights count as one inertia value."
+   "geometry": "src/worlds/r04.js",
+   "rights": "original work of this project"
   },
   {
    "id": 39,
    "title": "Gear wall",
+   "room": "Collision and rotation",
    "model": "src/cases/m04.js",
-   "apparatus": "src/worlds/r04.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Driven gear teeth": "12 to 48",
-    "Driver speed": "10 to 120 rpm"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Teeth mesh without slipping or friction."
+   "geometry": "src/worlds/r04.js",
+   "rights": "original work of this project"
   },
   {
    "id": 40,
    "title": "Rolling race",
+   "room": "Collision and rotation",
    "model": "src/cases/m04.js",
-   "apparatus": "src/worlds/r04.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Drop height": "0.3 to 3 m",
-    "Rolling shape": "Solid ball / Hollow ball / Hoop / Solid cylinder"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The ball rolls without slipping. The sliding lane has no friction."
+   "geometry": "src/worlds/r04.js",
+   "rights": "original work of this project"
   },
   {
    "id": 41,
    "title": "Dive bell",
+   "room": "Water hall",
    "model": "src/cases/m05.js",
-   "apparatus": "src/worlds/r05.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Depth": "0 to 12 m",
-    "Water": "Fresh, 1000 kg/m³ / Sea, 1025 kg/m³"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Still water with the same density all the way down."
+   "geometry": "src/worlds/r05.js",
+   "rights": "original work of this project"
   },
   {
    "id": 42,
    "title": "Float dock",
+   "room": "Water hall",
    "model": "src/cases/m05.js",
-   "apparatus": "src/worlds/r05.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Block density": "100 to 950 kg/m³",
-    "Liquid density": "1000 to 1200 kg/m³"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Uniform block, calm water. Tilting is not modelled."
+   "geometry": "src/worlds/r05.js",
+   "rights": "original work of this project"
   },
   {
    "id": 43,
    "title": "Sunken treasure",
+   "room": "Water hall",
    "model": "src/cases/m05.js",
-   "apparatus": "src/worlds/r05.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Box volume": "0.5 to 8 L",
-    "Depth of its top": "0.2 to 3 m",
-    "Box mass": "8 to 20 kg"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Fully under water, fresh water, a box that does not squash."
+   "geometry": "src/worlds/r05.js",
+   "rights": "original work of this project"
   },
   {
    "id": 44,
    "title": "Hydraulic lift",
+   "room": "Water hall",
    "model": "src/cases/m05.js",
-   "apparatus": "src/worlds/r05.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Output piston area": "2 to 40 cm²",
-    "Push on 2 cm² piston": "2 to 20 N"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Both pistons at the same height, no leaks and no friction."
+   "geometry": "src/worlds/r05.js",
+   "rights": "original work of this project"
   },
   {
    "id": 45,
    "title": "River throat",
+   "room": "Water hall",
    "model": "src/cases/m05.js",
-   "apparatus": "src/worlds/r05.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Throat area": "15 to 60 cm²",
-    "Flow": "4 to 20 L/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Steady flow with one average speed across the pipe."
+   "geometry": "src/worlds/r05.js",
+   "rights": "original work of this project"
   },
   {
    "id": 46,
    "title": "Fountain jet",
+   "room": "Water hall",
    "model": "src/cases/m05.js",
-   "apparatus": "src/worlds/r05.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Water above the hole": "0.2 to 3 m",
-    "Hole height": "0.5 to 1.5 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A wide tank and a small smooth hole. A real hole gives slightly less."
+   "geometry": "src/worlds/r05.js",
+   "rights": "original work of this project"
   },
   {
    "id": 47,
    "title": "Venturi windows",
+   "room": "Water hall",
    "model": "src/cases/m05.js",
-   "apparatus": "src/worlds/r05.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Throat speed": "1 to 4 m/s",
-    "Upstream speed": "0.5 to 1 m/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Level pipe, water at 1000 kg/m³, no losses to friction."
+   "geometry": "src/worlds/r05.js",
+   "rights": "original work of this project"
   },
   {
    "id": 48,
    "title": "U-tube gauge",
+   "room": "Water hall",
    "model": "src/cases/m05.js",
-   "apparatus": "src/worlds/r05.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Pressure difference": "0 to 4000 Pa",
-    "Liquid density": "800 to 1600 kg/m³"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Still liquid. Surface tension is ignored."
+   "geometry": "src/worlds/r05.js",
+   "rights": "original work of this project"
   },
   {
    "id": 49,
    "title": "Raft load",
+   "room": "Water hall",
    "model": "src/cases/m05.js",
-   "apparatus": "src/worlds/r05.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Cargo": "0 to 500 kg",
-    "Raft area": "2 to 4 m²"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Straight sides, load in the middle, calm water."
+   "geometry": "src/worlds/r05.js",
+   "rights": "original work of this project"
   },
   {
    "id": 50,
    "title": "Waterwheel",
+   "room": "Water hall",
    "model": "src/cases/m05.js",
-   "apparatus": "src/worlds/r05.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Water flow": "1 to 15 L/s",
-    "Wheel efficiency": "0.3 to 1",
-    "Drop": "2 to 6 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Efficiency stays fixed. A real wheel has a best speed."
+   "geometry": "src/worlds/r05.js",
+   "rights": "original work of this project"
   },
   {
    "id": 51,
    "title": "Pendulum clock",
+   "room": "Wave theatre",
    "model": "src/cases/m06.js",
-   "apparatus": "src/worlds/r06.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "String length": "0.1 to 2 m",
-    "Release angle": "1 to 70 °"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A point-like bob, a string without mass and no air drag."
+   "geometry": "src/worlds/r06.js",
+   "rights": "original work of this project"
   },
   {
    "id": 52,
    "title": "Spring dance",
+   "room": "Wave theatre",
    "model": "src/cases/m06.js",
-   "apparatus": "src/worlds/r06.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Mass": "0.5 to 8 kg",
-    "Spring stiffness": "25 to 200 N/m",
-    "Pull-back": "2 to 15 cm"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "No friction, and the spring has no mass."
+   "geometry": "src/worlds/r06.js",
+   "rights": "original work of this project"
   },
   {
    "id": 53,
    "title": "Ripple ruler",
+   "room": "Wave theatre",
    "model": "src/cases/m06.js",
-   "apparatus": "src/worlds/r06.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Frequency": "1 to 10 Hz",
-    "Wave speed": "3 to 9 m/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A wave speed that is the same for every frequency. Real water waves vary a little."
+   "geometry": "src/worlds/r06.js",
+   "rights": "original work of this project"
   },
   {
    "id": 54,
    "title": "Guitar string",
+   "room": "Wave theatre",
    "model": "src/cases/m06.js",
-   "apparatus": "src/worlds/r06.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "String tension": "9 to 225 N",
-    "String length": "0.25 to 0.5 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A perfectly bendy string with fixed ends."
+   "geometry": "src/worlds/r06.js",
+   "rights": "original work of this project"
   },
   {
    "id": 55,
    "title": "Echo cave",
+   "room": "Wave theatre",
    "model": "src/cases/m06.js",
-   "apparatus": "src/worlds/r06.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Distance to the wall": "17 to 200 m",
-    "Speed of sound": "320 to 360 m/s"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Still air at about 20 °C and one hard, flat wall."
+   "geometry": "src/worlds/r06.js",
+   "rights": "original work of this project"
   },
   {
    "id": 56,
    "title": "Beat studio",
+   "room": "Wave theatre",
    "model": "src/cases/m06.js",
-   "apparatus": "src/worlds/r06.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Second fork": "430 to 450 Hz",
-    "Listen to": "Both / 440 Hz fork / Second fork"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Equal loudness. Above about 15 beats a second the ear hears roughness instead."
+   "geometry": "src/worlds/r06.js",
+   "rights": "original work of this project"
   },
   {
    "id": 57,
    "title": "Passing whistle",
+   "room": "Wave theatre",
    "model": "src/cases/m06.js",
-   "apparatus": "src/worlds/r06.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Approach speed": "0 to 100 m/s",
-    "Whistle frequency": "200 to 600 Hz"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "You stand still, straight ahead, in still air. The formula is for speeds below that of sound."
+   "geometry": "src/worlds/r06.js",
+   "rights": "original work of this project"
   },
   {
    "id": 58,
    "title": "Pipe organ",
+   "room": "Wave theatre",
    "model": "src/cases/m06.js",
-   "apparatus": "src/worlds/r06.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Pipe length": "0.15 to 1 m",
-    "Pattern shown": "Fundamental / Third harmonic"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Sound at 343 m/s, and the small end correction is ignored."
+   "geometry": "src/worlds/r06.js",
+   "rights": "original work of this project"
   },
   {
    "id": 59,
    "title": "Sound sphere",
+   "room": "Wave theatre",
    "model": "src/cases/m06.js",
-   "apparatus": "src/worlds/r06.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Distance from source": "1 to 6 m",
-    "Source power": "1 to 20 mW"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A small source in open air. Walls would send sound back."
+   "geometry": "src/worlds/r06.js",
+   "rights": "original work of this project"
   },
   {
    "id": 60,
    "title": "Phase pool",
+   "room": "Wave theatre",
    "model": "src/cases/m06.js",
-   "apparatus": "src/worlds/r06.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Phase difference": "0 to 360 °",
-    "Second wave amplitude": "0 to 1"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Same frequency, and waves small enough to simply add up."
+   "geometry": "src/worlds/r06.js",
+   "rights": "original work of this project"
   },
   {
    "id": 61,
    "title": "Mirror maze",
+   "room": "Light observatory",
    "model": "src/cases/m07.js",
-   "apparatus": "src/worlds/r07.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Mirror turned": "0 to 40 °",
-    "Starting incidence": "10 to 45 °"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A flat mirror that turns about the point where the beam hits."
+   "geometry": "src/worlds/r07.js",
+   "rights": "original work of this project"
   },
   {
    "id": 62,
    "title": "Underwater beam",
+   "room": "Light observatory",
    "model": "src/cases/m07.js",
-   "apparatus": "src/worlds/r07.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Angle from the normal": "0 to 85 °",
-    "Liquid index": "1.1 to 1.8"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "One colour of light. The index differs slightly from colour to colour."
+   "geometry": "src/worlds/r07.js",
+   "rights": "original work of this project"
   },
   {
    "id": 63,
    "title": "Light trap",
+   "room": "Light observatory",
    "model": "src/cases/m07.js",
-   "apparatus": "src/worlds/r07.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Block index": "1.2 to 2.6",
-    "Beam angle inside": "0 to 85 °"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Glass to air, one colour. Brightness uses the average of both polarizations."
+   "geometry": "src/worlds/r07.js",
+   "rights": "original work of this project"
   },
   {
    "id": 64,
    "title": "Camera focus",
+   "room": "Light observatory",
    "model": "src/cases/m07.js",
-   "apparatus": "src/worlds/r07.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Object distance": "12 to 60 cm",
-    "Focal length": "6 to 11 cm",
-    "Screen distance": "5 to 60 cm"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A thin lens with rays near its axis. Inside the focal length no real picture forms, and the app says so."
+   "geometry": "src/worlds/r07.js",
+   "rights": "original work of this project"
   },
   {
    "id": 65,
    "title": "Pinhole city",
+   "room": "Light observatory",
    "model": "src/cases/m07.js",
-   "apparatus": "src/worlds/r07.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Box depth": "5 to 40 cm",
-    "Tower distance": "8 to 24 m",
-    "Tower height": "3 to 8 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The hole is a perfect point. Tower and box are drawn at different scales."
+   "geometry": "src/worlds/r07.js",
+   "rights": "original work of this project"
   },
   {
    "id": 66,
    "title": "Shadow stage",
+   "room": "Light observatory",
    "model": "src/cases/m07.js",
-   "apparatus": "src/worlds/r07.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Light to puppet": "1 to 5.5 m",
-    "Puppet height": "0.3 to 1 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The lamp is a single point. A real lamp gives soft edges."
+   "geometry": "src/worlds/r07.js",
+   "rights": "original work of this project"
   },
   {
    "id": 67,
    "title": "Polarizer wheels",
+   "room": "Light observatory",
    "model": "src/cases/m07.js",
-   "apparatus": "src/worlds/r07.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Second filter angle": "0 to 180 °",
-    "Filter in between": "None / At half the angle"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Ideal filters with no other losses."
+   "geometry": "src/worlds/r07.js",
+   "rights": "original work of this project"
   },
   {
    "id": 68,
    "title": "Double slit",
+   "room": "Light observatory",
    "model": "src/cases/m07.js",
-   "apparatus": "src/worlds/r07.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Slit separation": "0.1 to 1 mm",
-    "Wavelength": "400 to 700 nm"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Very narrow slits, so the wide envelope of a single slit is left out. The slits are drawn enlarged."
+   "geometry": "src/worlds/r07.js",
+   "rights": "original work of this project"
   },
   {
    "id": 69,
    "title": "Rainbow grating",
+   "room": "Light observatory",
    "model": "src/cases/m07.js",
-   "apparatus": "src/worlds/r07.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Wavelength": "400 to 700 nm",
-    "Line spacing": "1000 to 2000 nm"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Light arrives at right angles. The lines are drawn far fewer and thicker than real."
+   "geometry": "src/worlds/r07.js",
+   "rights": "original work of this project"
   },
   {
    "id": 70,
    "title": "Glass race",
+   "room": "Light observatory",
    "model": "src/cases/m07.js",
-   "apparatus": "src/worlds/r07.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Glass index": "1 to 2.5",
-    "Track length": "1 to 3 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "c is rounded to 3.00 × 10⁸ m/s, and the index is the same for all colours."
+   "geometry": "src/worlds/r07.js",
+   "rights": "original work of this project"
   },
   {
    "id": 71,
    "title": "Ohm bridge",
+   "room": "Circuit atelier",
    "model": "src/cases/m08.js",
-   "apparatus": "src/worlds/r08.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Supply voltage": "0 to 10 V",
-    "Resistor": "50 to 500 Ω"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Ideal supply and wires. The resistor does not warm up."
+   "geometry": "src/worlds/r08.js",
+   "rights": "original work of this project"
   },
   {
    "id": 72,
    "title": "Series train",
+   "room": "Circuit atelier",
    "model": "src/cases/m08.js",
-   "apparatus": "src/worlds/r08.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Added resistor": "0 to 500 Ω",
-    "Supply voltage": "1 to 9 V"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Ideal meters that add no resistance."
+   "geometry": "src/worlds/r08.js",
+   "rights": "original work of this project"
   },
   {
    "id": 73,
    "title": "Parallel lanes",
+   "room": "Circuit atelier",
    "model": "src/cases/m08.js",
-   "apparatus": "src/worlds/r08.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Second branch": "20 to 500 Ω",
-    "Supply voltage": "1 to 9 V"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Ideal supply that keeps its voltage under load."
+   "geometry": "src/worlds/r08.js",
+   "rights": "original work of this project"
   },
   {
    "id": 74,
    "title": "Divider tower",
+   "room": "Circuit atelier",
    "model": "src/cases/m08.js",
-   "apparatus": "src/worlds/r08.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Lower resistor": "0.1 to 10 kΩ",
-    "Upper resistor": "0.5 to 5 kΩ",
-    "Load on the output": "None / 1 kΩ"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "No load unless you switch it on."
+   "geometry": "src/worlds/r08.js",
+   "rights": "original work of this project"
   },
   {
    "id": 75,
    "title": "Resistor glow",
+   "room": "Circuit atelier",
    "model": "src/cases/m08.js",
-   "apparatus": "src/worlds/r08.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Voltage": "0 to 10 V",
-    "Resistor": "100 to 1000 Ω"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Resistance is constant. The glow is exaggerated so you can see it."
+   "geometry": "src/worlds/r08.js",
+   "rights": "original work of this project"
   },
   {
    "id": 76,
    "title": "Charge counter",
+   "room": "Circuit atelier",
    "model": "src/cases/m08.js",
-   "apparatus": "src/worlds/r08.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Counting time": "0.5 to 20 s",
-    "Current": "0.5 to 10 mA"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The current is perfectly steady and starts at once."
+   "geometry": "src/worlds/r08.js",
+   "rights": "original work of this project"
   },
   {
    "id": 77,
    "title": "Capacitor plates",
+   "room": "Circuit atelier",
    "model": "src/cases/m08.js",
-   "apparatus": "src/worlds/r08.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Plate gap": "0.5 to 5 mm",
-    "Plate area": "50 to 200 cm²",
-    "Voltage": "1 to 20 V"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Air gap, and the bulging field at the edges is ignored. The gap is drawn much larger than real."
+   "geometry": "src/worlds/r08.js",
+   "rights": "original work of this project"
   },
   {
    "id": 78,
    "title": "RC sunrise",
+   "room": "Circuit atelier",
    "model": "src/cases/m08.js",
-   "apparatus": "src/worlds/r08.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Read the trace at": "0.1 to 5 s",
-    "Resistor": "5 to 40 kΩ",
-    "Capacitor": "50 to 200 µF"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Empty capacitor at the start, ideal switch, no leakage."
+   "geometry": "src/worlds/r08.js",
+   "rights": "original work of this project"
   },
   {
    "id": 79,
    "title": "RC sunset",
+   "room": "Circuit atelier",
    "model": "src/cases/m08.js",
-   "apparatus": "src/worlds/r08.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Read the trace at": "0 to 5 s",
-    "Resistor": "1 to 8 kΩ",
-    "Capacitor": "100 to 1000 µF"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Ideal parts. The bulb is only a picture of the current."
+   "geometry": "src/worlds/r08.js",
+   "rights": "original work of this project"
   },
   {
    "id": 80,
    "title": "Filter mixer",
+   "room": "Circuit atelier",
    "model": "src/cases/m08.js",
-   "apparatus": "src/worlds/r08.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Frequency ÷ cutoff": "0.05 to 20",
-    "Input peak": "0.5 to 2 V"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Steady sine input, ideal parts, nothing connected to the output."
+   "geometry": "src/worlds/r08.js",
+   "rights": "original work of this project"
   },
   {
    "id": 81,
    "title": "Compass ring",
+   "room": "Magnet and motor hall",
    "model": "src/cases/m09.js",
-   "apparatus": "src/worlds/r09.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Distance from the wire": "0.5 to 8 cm",
-    "Wire current": "-5 to 5 A"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A very long straight wire. Earth’s own field is switched off here."
+   "geometry": "src/worlds/r09.js",
+   "rights": "original work of this project"
   },
   {
    "id": 82,
    "title": "Coil core",
+   "room": "Magnet and motor hall",
    "model": "src/cases/m09.js",
-   "apparatus": "src/worlds/r09.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Coil current": "0 to 5 A",
-    "Turns per metre": "200 to 2000 /m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Air inside, and the reading is taken far from the ends."
+   "geometry": "src/worlds/r09.js",
+   "rights": "original work of this project"
   },
   {
    "id": 83,
    "title": "Sliding wire",
+   "room": "Magnet and motor hall",
    "model": "src/cases/m09.js",
-   "apparatus": "src/worlds/r09.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Current, right is +": "-5 to 5 A",
-    "Field strength": "0.1 to 1 T",
-    "Wire length in field": "0.1 to 0.3 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Uniform field, wire at right angles to it. Up and down motion is exaggerated."
+   "geometry": "src/worlds/r09.js",
+   "rights": "original work of this project"
   },
   {
    "id": 84,
    "title": "Flux window",
+   "room": "Magnet and motor hall",
    "model": "src/cases/m09.js",
-   "apparatus": "src/worlds/r09.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Tilt of the normal": "0 to 180 °",
-    "Field strength": "0.1 to 1 T",
-    "Loop area": "0.05 to 0.3 m²"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Uniform field and a flat loop."
+   "geometry": "src/worlds/r09.js",
+   "rights": "original work of this project"
   },
   {
    "id": 85,
    "title": "Magnet plunge",
+   "room": "Magnet and motor hall",
    "model": "src/cases/m09.js",
-   "apparatus": "src/worlds/r09.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Plunge time": "0.05 to 1 s",
-    "Coil turns": "20 to 200",
-    "Magnet moves": "Into the coil / Out of the coil"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The flux follows a smooth model curve. The badge value is the average."
+   "geometry": "src/worlds/r09.js",
+   "rights": "original work of this project"
   },
   {
    "id": 86,
    "title": "Rotor lab",
+   "room": "Magnet and motor hall",
    "model": "src/cases/m09.js",
-   "apparatus": "src/worlds/r09.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Normal to field angle": "0 to 180 °",
-    "Coil current": "0.5 to 5 A",
-    "Field strength": "0.05 to 0.5 T"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Uniform field, 10 cm square coil, no friction. The coil is held at each angle."
+   "geometry": "src/worlds/r09.js",
+   "rights": "original work of this project"
   },
   {
    "id": 87,
    "title": "Hand generator",
+   "room": "Magnet and motor hall",
    "model": "src/cases/m09.js",
-   "apparatus": "src/worlds/r09.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Crank rate": "1 to 40 rad/s",
-    "Coil turns": "20 to 200",
-    "Field strength": "0.05 to 0.5 T"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Uniform field, 10 cm square coil, and the lamp takes almost no current."
+   "geometry": "src/worlds/r09.js",
+   "rights": "original work of this project"
   },
   {
    "id": 88,
    "title": "Transformer twins",
+   "room": "Magnet and motor hall",
    "model": "src/cases/m09.js",
-   "apparatus": "src/worlds/r09.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Secondary turns": "10 to 300",
-    "Input voltage": "1 to 10 V RMS"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "All of the flux stays in the core and nothing is lost."
+   "geometry": "src/worlds/r09.js",
+   "rights": "original work of this project"
   },
   {
    "id": 89,
    "title": "Inductor vault",
+   "room": "Magnet and motor hall",
    "model": "src/cases/m09.js",
-   "apparatus": "src/worlds/r09.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Coil current": "0 to 5 A",
-    "Inductance": "0.05 to 0.5 H"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Constant inductance. A real iron core saturates at some point."
+   "geometry": "src/worlds/r09.js",
+   "rights": "original work of this project"
   },
   {
    "id": 90,
    "title": "LC exchange",
+   "room": "Magnet and motor hall",
    "model": "src/cases/m09.js",
-   "apparatus": "src/worlds/r09.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Capacitance": "20 to 1000 µF",
-    "Inductance": "5 to 40 mH"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "No resistance at all. A real circuit fades away."
+   "geometry": "src/worlds/r09.js",
+   "rights": "original work of this project"
   },
   {
    "id": 91,
    "title": "Water warming",
+   "room": "Thermal dome",
    "model": "src/cases/m10.js",
-   "apparatus": "src/worlds/r10.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Water": "0.2 to 4 kg",
-    "Heat delivered": "1000 to 20000 J"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "All of the heat stays in the water. The pan and the air take none."
+   "geometry": "src/worlds/r10.js",
+   "rights": "original work of this project"
   },
   {
    "id": 92,
    "title": "Ice shelf",
+   "room": "Thermal dome",
    "model": "src/cases/m10.js",
-   "apparatus": "src/worlds/r10.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Heat supplied": "0 to 300 kJ",
-    "Ice at the start": "1 to 2 kg"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "The ice starts at 0 °C at normal pressure and no heat leaks in."
+   "geometry": "src/worlds/r10.js",
+   "rights": "original work of this project"
   },
   {
    "id": 93,
    "title": "Mixing pools",
+   "room": "Thermal dome",
    "model": "src/cases/m10.js",
-   "apparatus": "src/worlds/r10.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Hot water": "0.1 to 5 kg",
-    "Hot temperature": "40 to 95 °C",
-    "Cold temperature": "5 to 35 °C"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "No heat escapes to the tank or the air."
+   "geometry": "src/worlds/r10.js",
+   "rights": "original work of this project"
   },
   {
    "id": 94,
    "title": "Bridge gap",
+   "room": "Thermal dome",
    "model": "src/cases/m10.js",
-   "apparatus": "src/worlds/r10.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Warming": "0 to 60 K",
-    "Bar material": "Steel, 12 ppm/K / Aluminium, 23 ppm/K / Copper, 17 ppm/K",
-    "Bar length": "2 to 20 m"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Free to grow at one end. The movement on screen is drawn 40 times larger than the bar’s own scale."
+   "geometry": "src/worlds/r10.js",
+   "rights": "original work of this project"
   },
   {
    "id": 95,
    "title": "Wall cutaway",
+   "room": "Thermal dome",
    "model": "src/cases/m10.js",
-   "apparatus": "src/worlds/r10.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Insulation thickness": "1 to 20 cm",
-    "Temperature difference": "5 to 40 K",
-    "Conductivity": "0.02 to 0.2 W/(m·K)"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Only the insulating layer counts, one square metre, steady state."
+   "geometry": "src/worlds/r10.js",
+   "rights": "original work of this project"
   },
   {
    "id": 96,
    "title": "Balloon piston",
+   "room": "Thermal dome",
    "model": "src/cases/m10.js",
-   "apparatus": "src/worlds/r10.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Gas volume": "0.5 to 5 L",
-    "Fixed temperature": "250 to 400 K"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Ideal gas moved slowly enough to stay at one temperature."
+   "geometry": "src/worlds/r10.js",
+   "rights": "original work of this project"
   },
   {
    "id": 97,
    "title": "Floating piston",
+   "room": "Thermal dome",
    "model": "src/cases/m10.js",
-   "apparatus": "src/worlds/r10.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Gas temperature": "200 to 600 K",
-    "Piston weight sets": "100 to 200 kPa"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Ideal gas, no friction at the piston, slow heating."
+   "geometry": "src/worlds/r10.js",
+   "rights": "original work of this project"
   },
   {
    "id": 98,
    "title": "Cooling mug",
+   "room": "Thermal dome",
    "model": "src/cases/m10.js",
-   "apparatus": "src/worlds/r10.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Time waited": "0 to 60 min",
-    "Time constant": "3 to 30 min",
-    "Air temperature": "5 to 35 °C"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "Well stirred, with one fixed time constant. Steam makes a real drink cool faster at the start."
+   "geometry": "src/worlds/r10.js",
+   "rights": "original work of this project"
   },
   {
    "id": 99,
    "title": "Radiant tile",
+   "room": "Thermal dome",
    "model": "src/cases/m10.js",
-   "apparatus": "src/worlds/r10.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Tile temperature": "250 to 900 K",
-    "Compare with": "250 to 400 K"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "A perfect black surface, outgoing heat only. The tile starts to glow visibly near 750 to 800 K."
+   "geometry": "src/worlds/r10.js",
+   "rights": "original work of this project"
   },
   {
    "id": 100,
    "title": "Engine ceiling",
+   "room": "Thermal dome",
    "model": "src/cases/m10.js",
-   "apparatus": "src/worlds/r10.js",
-   "built_from": "geometry and textures generated in code",
-   "real_dimensions": {
-    "Hot reservoir": "320 to 1200 K",
-    "Cold sink": "250 to 310 K"
-   },
-   "pivots": "floor at y = 0, bench centre at x = z = 0; moving parts turn about the axle, hinge or pivot drawn in the rig",
-   "scientific_caveat": "An ideal cycle run infinitely slowly. This is a ceiling, not a machine you can buy."
+   "geometry": "src/worlds/r10.js",
+   "rights": "original work of this project"
   }
- ]
+ ],
+ "sharedParts": "src/core/kit.js, src/core/gear.js, src/core/materials.js, src/worlds/sets.js"
 }

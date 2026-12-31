@@ -1,0 +1,182 @@
+{
+ "when": "2026-12-31T01:58:39.552Z",
+ "node": "v22.24.0",
+ "pass": 29,
+ "total": 29,
+ "rows": [
+  {
+   "group": "physics",
+   "name": "two masses land together in vacuum",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "physics",
+   "name": "a 5 m drop takes 1.00964 s",
+   "ok": true,
+   "note": "1.00964 s"
+  },
+  {
+   "group": "physics",
+   "name": "a 1 m pendulum swings in about 2.006 s",
+   "ok": true,
+   "note": "2.0064 s at 3°, small-angle formula 2.0061 s"
+  },
+  {
+   "group": "physics",
+   "name": "four times the length doubles the period",
+   "ok": true,
+   "note": "ratio 2.00000"
+  },
+  {
+   "group": "physics",
+   "name": "10 Ω at 5 V carries 0.5 A",
+   "ok": true,
+   "note": "0.500 A"
+  },
+  {
+   "group": "physics",
+   "name": "an elastic collision keeps momentum and kinetic energy",
+   "ok": true,
+   "note": "largest relative change 7.5e-11"
+  },
+  {
+   "group": "physics",
+   "name": "a floating block moves its own weight of water",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "physics",
+   "name": "the reflected angle equals the arriving angle",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "every corner of every input range gives finite numbers",
+   "ok": true,
+   "note": "1404 settings, 1 refused with a reason"
+  },
+  {
+   "group": "engine",
+   "name": "the same reading and the same length of run at 24, 30, 60, 120 and 144 pictures a second, and with uneven frames",
+   "ok": true,
+   "note": "longest overrun 42 ms, always less than one picture"
+  },
+  {
+   "group": "engine",
+   "name": "the state at an instant does not depend on how it was reached",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "a slow device shows the same run in the same time (issue 5)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "after a pause of the tab the clock waits and does not jump",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "the speed on the button is the speed of the clock, for all 100 and at every step",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "Twin Drop and Pendulum Clock: label, note and stopwatch agree",
+   "ok": true,
+   "note": "Twin Drop 0.5× \"Slow motion, 0.5× real time\", Pendulum Clock 1× \"Real time\""
+  },
+  {
+   "group": "engine",
+   "name": "speeds 0.1, 0.25, 0.5, 1 and 2 are on offer wherever real time can be watched",
+   "ok": true,
+   "note": "93 experiments; the others use steps around a stated base such as 1/50×"
+  },
+  {
+   "group": "engine",
+   "name": "A and B share one clock",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "playing backwards passes the same states and stops at zero",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "one picture forward and back returns to the same instant",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "key moments lie inside the run and are named in both languages",
+   "ok": true,
+   "note": "123 moments checked"
+  },
+  {
+   "group": "engine",
+   "name": "quality steps down on a slow device, even while the experiment is paused",
+   "ok": true,
+   "note": "settled at step 5 of 5, 13 changes in all"
+  },
+  {
+   "group": "engine",
+   "name": "quality stays high on a fast device and comes back after a short slow spell",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "version 1 of the site: finished work, readings, notes and settings survive",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "the earliest format still opens",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "each old picture setting maps to one new setting",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "damaged data is set aside, not deleted, and the app starts",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "odd or hostile values are cleaned",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "export and import give back the same work",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "group": "engine",
+   "name": "all 100 have every text in English and Chinese, with no placeholder",
+   "ok": true,
+   "note": "1528 pairs"
+  }
+ ]
+}

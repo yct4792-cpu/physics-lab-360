@@ -1,0 +1,167 @@
+{
+ "when": "2026-12-31T01:47:27.822Z",
+ "where": "Intel(R) Xeon(R) Processor @ 2.10GHz, 4 cores, no graphics card, headless Chromium with SwiftShader",
+ "note": "script time per picture with everything on screen updated (balanced quality)",
+ "rows": [
+  {
+   "id": 41,
+   "load": 964,
+   "med": 1.5,
+   "p95": 3.9,
+   "calls": 125,
+   "tris": 97450
+  },
+  {
+   "id": 42,
+   "load": 1107,
+   "med": 1.8,
+   "p95": 2.5,
+   "calls": 169,
+   "tris": 98224
+  },
+  {
+   "id": 43,
+   "load": 875,
+   "med": 1.4,
+   "p95": 2,
+   "calls": 148,
+   "tris": 104718
+  },
+  {
+   "id": 44,
+   "load": 629,
+   "med": 1.1,
+   "p95": 1.7,
+   "calls": 86,
+   "tris": 83852
+  },
+  {
+   "id": 45,
+   "load": 833,
+   "med": 2.3,
+   "p95": 3.1,
+   "calls": 257,
+   "tris": 136866
+  },
+  {
+   "id": 46,
+   "load": 940,
+   "med": 0.9,
+   "p95": 1.2,
+   "calls": 39,
+   "tris": 87454
+  },
+  {
+   "id": 47,
+   "load": 922,
+   "med": 2.9,
+   "p95": 362.3,
+   "calls": 242,
+   "tris": 105700
+  },
+  {
+   "id": 48,
+   "load": 912,
+   "med": 1.1,
+   "p95": 1.5,
+   "calls": 62,
+   "tris": 89092
+  },
+  {
+   "id": 49,
+   "load": 872,
+   "med": 1.3,
+   "p95": 1.9,
+   "calls": 119,
+   "tris": 93732
+  },
+  {
+   "id": 50,
+   "load": 824,
+   "med": 1.2,
+   "p95": 2.3,
+   "calls": 120,
+   "tris": 166126
+  },
+  {
+   "id": 51,
+   "load": 841,
+   "med": 1.3,
+   "p95": 5.6,
+   "calls": 152,
+   "tris": 62656
+  },
+  {
+   "id": 52,
+   "load": 644,
+   "med": 1.4,
+   "p95": 1.6,
+   "calls": 68,
+   "tris": 57788
+  },
+  {
+   "id": 53,
+   "load": 1187,
+   "med": 1.2,
+   "p95": 1.8,
+   "calls": 51,
+   "tris": 46844
+  },
+  {
+   "id": 54,
+   "load": 720,
+   "med": 0.9,
+   "p95": 1.5,
+   "calls": 58,
+   "tris": 46730
+  },
+  {
+   "id": 55,
+   "load": 653,
+   "med": 1.1,
+   "p95": 1.5,
+   "calls": 110,
+   "tris": 76380
+  },
+  {
+   "id": 56,
+   "load": 694,
+   "med": 1.4,
+   "p95": 1.9,
+   "calls": 110,
+   "tris": 72034
+  },
+  {
+   "id": 57,
+   "load": 691,
+   "med": 1,
+   "p95": 1.2,
+   "calls": 72,
+   "tris": 67394
+  },
+  {
+   "id": 58,
+   "load": 844,
+   "med": 1,
+   "p95": 1.4,
+   "calls": 90,
+   "tris": 91454
+  },
+  {
+   "id": 59,
+   "load": 772,
+   "med": 0.9,
+   "p95": 1.5,
+   "calls": 77,
+   "tris": 54686
+  },
+  {
+   "id": 60,
+   "load": 1003,
+   "med": 3.5,
+   "p95": 4.4,
+   "calls": 90,
+   "tris": 84712
+  }
+ ]
+}

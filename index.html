@@ -3,24 +3,28 @@
 <head>
 <meta charset="utf-8">
 <title>Physics Lab 360</title>
-<meta name="claude:search" content="Physics Lab 360, 物理实验室 360: a hands-on 3D physics lab with 100 interactive experiments in English and Simplified Chinese. Predict, run, measure, compare, explain and solve a challenge for motion, forces, energy, collisions, water, waves, light, circuits, magnets and heat. Phone-first, with a notebook, badges and a walk-through gallery. Also: science simulator, STEM learning app.">
+<meta name="claude:search" content="Physics Lab 360, 物理实验室 360: a hands-on 3D physics lab with 100 interactive experiments in English and Simplified Chinese. Predict, run, measure, compare A beside B, explain and solve a challenge for motion, forces, energy, collisions, water, waves, light, circuits, magnets and heat. Phone-first, with X-ray view, graphs, a notebook, badges and a museum walk. Also: science simulator, STEM learning app.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="100 interactive 3D physics experiments in English and Chinese.">
-<meta name="theme-color" content="#0b6469">
+<meta name="theme-color" content="#f4f1ea">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Physics 360">
-<link rel="stylesheet" href="app.css?v=4f24a429">
+<link rel="stylesheet" href="app.css?v=8b16ab88">
 </head>
 <body>
-<div id="app"><main id="page"></main><nav id="nav"><button>Lab 实验室</button><button>Explore 探索</button><button>Notebook 笔记</button><button>Progress 进度</button><button>Settings 设置</button></nav></div>
-<div id="boot" role="status"><p>Setting up the lab… 正在布置实验室…</p><noscript>This lab needs JavaScript. 需要启用 JavaScript。</noscript></div>
-<script>window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'){var b=document.getElementById('boot');if(b)b.innerHTML='<p>Part of the lab did not load. 部分文件未能加载。</p><button onclick="location.reload()">Retry 重试</button>'}},true)</script>
-<script src="app.js?v=4f24a429" defer></script>
+<div id="app"><main id="page"></main><nav id="nav"></nav></div>
+<div id="boot" role="status"><div><p><b>Physics Lab 360 · 物理实验室</b></p><div class="bar"><i id="bootbar"></i></div><p id="bootmsg">Setting up the lab 正在布置实验室</p></div><noscript>This lab needs JavaScript. 需要启用 JavaScript。</noscript></div>
+<script>window.PLV={"g01.js": "18403e19", "g02.js": "b4235a92", "g03.js": "c95c9d4d", "g04.js": "aefc3911", "g05.js": "42671aff", "g06.js": "01537117", "g07.js": "1eb4ba5f", "g08.js": "d03c15b7", "g09.js": "f5aae515", "g10.js": "e8c4f401"};
+(function(){var b=document.getElementById('bootbar'),w=12,t=setInterval(function(){if(!document.getElementById('boot'))return clearInterval(t);w+=(88-w)*.12;b.style.width=w+'%'},160);
+function bad(){clearInterval(t);var d=document.getElementById('boot');if(d)d.innerHTML='<div><p>Part of the lab did not load. 部分文件未能加载。</p><p><button class="go" onclick="location.reload()">Try again 重试</button></p></div>'}
+window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'&&/app\.js/.test(e.target.src))bad()},true);
+setTimeout(function(){var m=document.getElementById('bootmsg');if(m)m.innerHTML='Slow connection. Still loading. 网络较慢，仍在加载。'},9000)})()</script>
+<script src="app.js?v=8b16ab88" defer></script>
 <script>if('serviceWorker'in navigator&&/^http/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname))addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script>
 </body>
 </html>

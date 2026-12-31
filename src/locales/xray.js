@@ -1,0 +1,50 @@
+/* What the X-ray view shows besides arrows: id: [[colour, English, Chinese, 1 = calculated | 0 = illustration], ...].
+   Calculated: position, length or number follows the model. Illustration: helps to picture something invisible. */
+const FLOW = ['#ffb35c', 'charges: they move faster when the current is larger', '电荷：电流越大，移动越快', 0];
+const HEAT = ['#ffa05c', 'heat on its way: more dots mean more power', '传递中的热：点越多，功率越大', 0];
+const GAS = ['#2aa7a7', 'gas molecules: number and speed are only drawn', '气体分子：数量和速度仅作示意', 0];
+const RAY = ['#ff6a5c', 'light path, from the calculated angles', '光路：由计算的角度绘制', 1];
+const FIELD = ['#36b7b0', 'magnetic field lines: direction is right, number is drawn', '磁感线：方向正确，条数为示意', 0];
+export default {
+  24: [['#f0982c', 'stored energy: the area under the line', '储存的能量：线下面积', 1]],
+  26: [['#ffc36b', 'power: energy divided by time', '功率：能量除以时间', 1]],
+  27: [['#f0982c', 'useful energy', '有用的能量', 1], ['#d8463a', 'energy lost as heat', '变成热的能量', 1]],
+  30: [['#ffe27a', 'energy left in the battery', '电池剩余能量', 1]],
+  39: [['#ff6a3d', 'turning direction and rate of each gear', '每个齿轮的转向和转速', 1]],
+  41: [['#59b8ff', 'pressure is the same from every side at one depth', '同一深度，各个方向的压强相等', 1]],
+  45: [['#ff7a6a', 'floating beads: their speed is the speed of the water', '示踪小球：速度等于水流速度', 1]],
+  47: [['#eef4f5', 'bubbles: their speed is the speed of the water', '气泡：速度等于水流速度', 1]],
+  50: [['#ffe27a', 'lamp: brightness follows the power', '灯：亮度随功率变化', 1]],
+  51: [['#cfd8da', 'release angle', '释放角度', 1]],
+  53: [['#ffb14a', 'one wavelength', '一个波长', 1]],
+  54: [['#ffb14a', 'edges of the vibration, drawn larger than life', '振动范围，画得比实际大', 0]],
+  55: [['#7ee3dc', 'sound pulse: its position is calculated', '声脉冲：位置由计算得出', 1]],
+  56: [['#7ee3dc', 'sum of both waves', '两列波之和', 1]],
+  58: [['#ffb14a', 'air moving in the pipe, drawn larger than life', '管内空气的振动，画得比实际大', 0]],
+  59: [['#ffd84a', 'the same power spreads over a larger patch', '同样的功率铺在更大的面积上', 1]],
+  60: [['#ffb14a', 'height of the water at the probe', '探针处的水面高度', 1]],
+  61: [RAY, ['#cfd8da', 'normal: at right angles to the mirror', '法线：垂直于镜面', 1]],
+  62: [RAY],
+  63: [RAY, ['#ffb14a', 'critical angle', '临界角', 1]],
+  64: [['#ffd84a', 'three light paths through the lens', '通过透镜的三条光路', 1]],
+  65: [['#ffd84a', 'light path through the hole', '穿过小孔的光路', 1]],
+  66: [['#ffd84a', 'light path past the edge of the puppet', '擦过皮影边缘的光路', 1]],
+  67: [['#ffb14a', 'direction in which the light swings', '光的振动方向', 1]],
+  68: [['#35e0a0', 'light waves from the two slits', '两条狭缝发出的光波', 0]],
+  69: [RAY],
+  70: [['#fff2b0', 'light pulses: positions are calculated', '光脉冲：位置由计算得出', 1]],
+  71: [FLOW], 72: [FLOW], 73: [FLOW], 74: [FLOW], 75: [FLOW, HEAT],
+  76: [['#ffb35c', 'each bead stands for the same amount of charge', '每颗珠子代表同样多的电荷', 1]],
+  77: [['#ff5c4a', 'extra charge on the plates', '极板上的电荷', 0]],
+  78: [FLOW], 79: [FLOW], 80: [FLOW],
+  81: [FLOW, FIELD], 82: [FIELD], 83: [FLOW], 84: [FIELD],
+  85: [FIELD, ['#ffc36b', 'induced voltage', '感应电压', 1]],
+  86: [FLOW], 87: [['#ffc36b', 'induced voltage', '感应电压', 1]],
+  88: [['#36b7b0', 'changing field in the iron core', '铁芯中变化的磁场', 0]],
+  89: [FIELD], 90: [['#ff5c4a', 'charge on the capacitor', '电容器上的电荷', 0]],
+  91: [], 92: [], 94: [HEAT], 95: [HEAT],
+  96: [GAS], 97: [GAS],
+  98: [['#dfe7e8', 'steam: only drawn', '水汽：仅作示意', 0]],
+  99: [['#ff6a5c', 'infrared, which eyes cannot see', '红外线，肉眼看不见', 0]],
+  100: [['#ff5c4a', 'heat taken in', '吸收的热', 1], ['#4a90ff', 'heat given away', '放出的热', 1]],
+};

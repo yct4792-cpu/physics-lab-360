@@ -1,5 +1,6 @@
-import { Stage } from './core/stage.js'; import { Station } from './core/station.js'; import { Kit } from './core/kit.js';
-import * as THREE from 'three';
+/* development harness for tools/shot.mjs: draws one apparatus without the app around it */
+import { Stage } from './core/stage.js';
+import { Station } from './core/station.js';
+import { Kit } from './core/kit.js';
 import { MODELS, RIGS } from './cases/index.js';
-Kit.lang = p => window.__zh ? p[1] : p[0];
-window.PL = { Stage, Station, MODELS, RIGS, Kit, THREE };
+window.PL = { Stage, Station, Kit, MODELS, RIGS };
