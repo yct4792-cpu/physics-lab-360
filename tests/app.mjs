@@ -706,7 +706,7 @@ test('upgrade from version 1 on the same address: work kept, new version shown, 
   let old = process.env.V1;
   if (!old) {
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'pl-v1-'));
-    execSync(`git archive v1.0.0 dist | tar -x -C "${d}"`);
+    execSync(`git archive 8a18e88 dist | tar -x -C "${d}"`);
     old = path.join(d, 'dist');
   }
   if (!fs.existsSync(old + '/index.html')) return 'version 1 is not here, skipped';

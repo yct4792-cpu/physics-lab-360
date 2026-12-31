@@ -21,7 +21,7 @@ Check it
   node tests/app.mjs
 
 Go back to version 1
-  See docs/RELEASE.md. Version 1 has the tag v1.0.0.
+  See docs/RELEASE.md. Version 1 is commit 8a18e88.
 
 Read first
   README.md, docs/TECHNICAL_BRIEF.md, docs/LIMITATIONS.md

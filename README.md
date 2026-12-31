@@ -2,7 +2,7 @@
 
 One hundred interactive 3D physics experiments in English and Chinese. Predict, change one thing, run, record, compare, explain, then solve a challenge. It runs in a browser on a phone, tablet or computer, works offline after the first visit and needs no account.
 
-Version 2.0.0, 31 December 2026. Version 1 is kept under the tag `v1.0.0`.
+Version 2.0.0, 31 December 2026. Version 1 is the commit `8a18e88` in this repository.
 
 ![Five experiments before and after](docs/before-after/flagships.webp)
 
